@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-23",
+  "model": "claude-opus-5-6, effort low",
+  "arms": [
+    {
+      "name": "vercel-agent-browser",
+      "version": "0.45.1",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 88022.5,
+      "tokens_mean": 96624,
+      "seconds_median": 25.200000000000003,
+      "load_tokens": 1199,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 70733,
+          "tokens_mean": 69346,
+          "seconds_median": 18.9
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 151265.5,
+          "tokens_mean": 137542,
+          "seconds_median": 33.85
+        }
+      }
+    },
+    {
+      "name": "playwright-mcp",
+      "version": "0.0.88",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 96060,
+      "tokens_mean": 123853,
+      "seconds_median": 22.950000000000003,
+      "load_tokens": 1011,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 64304,
+          "tokens_mean": 79107,
+          "seconds_median": 19.9
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 187640.5,
+          "tokens_mean": 190971,
+          "seconds_median": 33.599999999999994
+        }
+      }
+    },
+    {
+      "name": "browser-harness",
+      "version": "0.1.16",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 61612,
+      "tokens_mean": 72390,
+      "seconds_median": 81.7,
+      "load_tokens": 4905,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 46559.5,
+          "tokens_mean": 54858,
+          "seconds_median": 77.2
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 100216.5,
+          "tokens_mean": 98689,
+          "seconds_median": 94
+        }
+      }
+    },
+    {
+      "name": "chrome-devtools-axi",
+      "version": "0.1.46",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 87520.5,
+      "tokens_mean": 127472,
+      "seconds_median": 53.9,
+      "load_tokens": 615,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 68822.5,
+          "tokens_mean": 86199,
+          "seconds_median": 43.2
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 211111.5,
+          "tokens_mean": 189381,
+          "seconds_median": 81.55000000000001
+        }
+      }
+    },
+    {
+      "name": "playwright-cli",
+      "version": "0.1.27",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 92684.5,
+      "tokens_mean": 105625,
+      "seconds_median": 39.8,
+      "load_tokens": 6790,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 78117,
+          "tokens_mean": 76281,
+          "seconds_median": 32
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 151784.5,
+          "tokens_mean": 149641,
+          "seconds_median": 65.6
+        }
+      }
+    },
+    {
+      "name": "chrome-devtools-mcp",
+      "version": "1.17.0",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 140528,
+      "tokens_mean": 174343,
+      "seconds_median": 28.799999999999997,
+      "load_tokens": 1669,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 107560.5,
+          "tokens_mean": 133321,
+          "seconds_median": 20.950000000000003
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 216478.5,
+          "tokens_mean": 235877,
+          "seconds_median": 32.150000000000006
+        }
+      }
+    },
+    {
+      "name": "agent_browser",
+      "version": "0.1.0",
+      "solved": 40,
+      "runs": 40,
+      "tokens_median": 30518,
+      "tokens_mean": 36712,
+      "seconds_median": 23.7,
+      "load_tokens": 507,
+      "sets": {
+        "first": {
+          "solved": 24,
+          "runs": 24,
+          "tokens_median": 23128,
+          "tokens_mean": 25946,
+          "seconds_median": 18.799999999999997
+        },
+        "second": {
+          "solved": 16,
+          "runs": 16,
+          "tokens_median": 55415,
+          "tokens_mean": 52862,
+          "seconds_median": 36
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>Sign up</title>
+<h1>Create your account</h1>
+<div id=app></div>
+<p id=result role=status></p>
+<script src=lib.js></script>
+<script>
+// Controlled fields the way React does them: the state is the truth, and a value
+// that was set behind its back (without the prototype setter) is thrown away.
+const state = { email: '', password: '', plan: 'free', terms: false, born: '', volume: '50', about: '' }
+const native = type => Object.getOwnPropertyDescriptor(type.prototype, 'value')
+function control(el, name) {
+  let known = el.value = state[name]
+  const { get, set } = native(el.constructor)
+  if (el.tagName !== 'SELECT') Object.defineProperty(el, 'value', { get() { return get.call(this) }, set(v) { known = String(v); set.call(this, v) }, configurable: true })
+  el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+    const now = get.call(el)
+    if (el.tagName !== 'SELECT' && now === known) { set.call(el, state[name]); return }
+    known = state[name] = now
+    render()
+  })
+}
+$('#app').innerHTML = `<form>
+  <p><label for=email>E-mail *</label> <input id=email type=email autocomplete=off></p>
+  <p><label>Password <input id=password type=password></label></p>
+  <p><label>Plan <select id=plan><option value=free>Free<option value=pro>Pro, 9 a month<option value=team>Team, 29 a month</select></label></p>
+  <p><label>Born <input id=born type=date></label></p>
+  <p><label>Volume <input id=volume type=range min=0 max=100></label></p>
+  <p><label>About you <textarea id=about></textarea></label></p>
+  <p><label><input id=terms type=checkbox> I accept the terms</label></p>
+  <p id=hint></p>
+  <button id=send>Create account</button></form>`
+for (const name of ['email', 'password', 'plan', 'born', 'volume', 'about']) control($('#' + name), name)
+$('#terms').onchange = event => { state.terms = event.target.checked; render() }
+function render() {
+  $('#hint').textContent = state.email && !state.email.includes('@') ? 'That is not an e-mail address' : ''
+  $('#send').disabled = !(state.email.includes('@') && state.password && state.terms)
+}
+$('form').onsubmit = async event => {
+  event.preventDefault()
+  await save('signup', state)
+  $('#result').textContent = 'Account created for ' + state.email
+}
+render()
+</script>

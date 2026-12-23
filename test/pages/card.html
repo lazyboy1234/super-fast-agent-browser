@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>Card</title>
+<h2>Pay by card</h2>
+<div style="height:600px"></div>
+<form id=form>
+  <label>Card number <input name=card autocomplete=off></label>
+  <label><input type=checkbox name=keep> Keep this card</label>
+  <button>Pay now</button>
+</form>
+<p id=done></p>
+<iframe title="Bank note" src="note.html" style="width:300px;height:80px"></iframe>
+<script src=lib.js></script>
+<script>
+$('#form').onsubmit = async event => {
+  event.preventDefault()
+  await save('card', Object.fromEntries(new FormData(event.target)))
+  $('#done').textContent = 'Paid. Thank you'
+}
+</script>

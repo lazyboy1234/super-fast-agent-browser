@@ -1,0 +1,9 @@
+{
+  "agent_browser": 507,
+  "vercel-agent-browser": 1199,
+  "playwright-cli": 6790,
+  "playwright-mcp": 1011,
+  "chrome-devtools-mcp": 1669,
+  "browser-harness": 4905,
+  "chrome-devtools-axi": 615
+}

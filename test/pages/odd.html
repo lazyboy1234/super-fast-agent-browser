@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><title>Odd things</title>
+<style>#cover { position: fixed; inset: 0; background: #0008 } #cover[hidden] { display: none } #cover div { background: #fff; margin: 100px auto; width: 400px; padding: 16px }</style>
+<h1>Odd things</h1>
+<p><button onclick="">Does nothing</button>
+<button onclick="save('shy')">Works in silence</button>
+<button onclick="undefinedFunction()">Break</button>
+<button onclick="post('/broken', {}).then(() => said('It did not work'))">Call the server</button>
+<button onclick="setTimeout(() => said('Late news'), 1500)">Be late</button>
+<button onclick="this.outerHTML = '<span id=busy>Loading...</span>'; setTimeout(() => { $('#busy').remove(); said('It is ready') }, 5500)">Start</button>
+<button onclick="while (true);">Hang</button>
+<button onclick="$('#cover').hidden = false">Cover up</button>
+<button onclick="$('ol').append($('li'))">Rotate</button>
+<button aria-expanded=false onclick="ariaExpanded = ariaExpanded !== 'true'">More</button></p>
+<p><button ondblclick="save('twice'); said('Opened twice')">Folder</button>
+<button oncontextmenu="event.preventDefault(); save('right'); said('A menu')">Desktop</button>
+<button onmouseenter="said('A tip')">Help</button></p>
+<p><label>Readonly <input readonly value=fixed></label></p>
+<p><label>Shout <input oninput="this.value = this.value.toUpperCase()"></label></p>
+<p><label>Never <input oninput="this.value = ''"></label></p>
+<p id=plain>A plain line of text</p>
+<ol><li>One<li>Two<li>Three</ol>
+<p id=out></p>
+<div id=cover hidden><div>We use cookies here <button onclick="$('#cover').hidden = true">Fine</button></div></div>
+<script src=lib.js></script>
+<script>
+const said = text => { $('#out').textContent = text }
+$('#plain').onclick = () => { save('plain'); said('Plain text was clicked') }
+</script>

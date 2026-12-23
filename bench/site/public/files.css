@@ -1,0 +1,2 @@
+body { margin: 0; background: #faf8f5; font: 15px/1.45 "Avenir Next", "Segoe UI", Roboto, sans-serif; color: #2b2622 }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 26px; background: #2b2622; color: #fff; padding: 11px 20px; border-radius: 6px; z-index: 9 }

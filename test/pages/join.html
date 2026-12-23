@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><title>Join</title>
+<h1>Join</h1>
+<form novalidate>
+<label>First name <input name=first></label> <label>Last name <input name=last></label>
+<p><label>Email <input name=email></label></p>
+<p><label>Phone <input name=phone></label></p>
+<p><label>Street <input name=street></label></p>
+<p><label>Zip <input name=zip maxlength=5></label></p>
+<p><label>City <input name=city></label></p>
+<p><label>Country <select name=country><option value="">Choose…<option>Austria<option>Brazil<option>Canada<option>Denmark<option>Estonia<option>France</select></label></p>
+<p><label>Born <input type=date name=born></label></p>
+<fieldset><legend>Plan</legend><label><input type=radio name=plan value=s> Small</label> <label><input type=radio name=plan value=l> Large</label></fieldset>
+<p><label>About you <textarea name=about></textarea></label></p>
+<p><label><input type=checkbox name=terms> I agree to the terms</label></p>
+<button>Create account</button></form><p id=out role=alert></p>
+<script src=lib.js></script>
+<script>
+$('form').onsubmit = async event => {
+  event.preventDefault()
+  const data = Object.fromEntries(new FormData(event.target)), wrong = {}
+  if (!/^\S+@\S+\.\S+$/.test(data.email)) wrong.email = 'This is not an e-mail address'
+  if (!/^\d{5}$/.test(data.zip)) wrong.zip = 'Five digits, please'
+  document.querySelectorAll('.wrong').forEach(node => node.remove())
+  for (const name in wrong) $(`[name=${name}]`).insertAdjacentHTML('afterend', ` <span class=wrong>${wrong[name]}</span>`)
+  $('#out').textContent = data.terms ? '' : 'Please agree to the terms'
+  if (Object.keys(wrong).length || !data.terms) return
+  await save('join', data)
+  document.body.innerHTML = `<h1>Welcome, ${data.first}</h1><p>Your account is ready.</p>`
+}
+</script>

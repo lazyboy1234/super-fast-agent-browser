@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>Team</title>
+<h1>Team</h1>
+<table><thead><tr><th><button>Name</button></th><th><button>Age</button></th><th>City</th></tr></thead><tbody></tbody></table>
+<script src=lib.js></script>
+<script>
+const rows = [['Mia', 41, 'Oslo'], ['Ben', 29, 'Lima'], ['Zoe', 35, 'Rome']]
+const draw = () => { $('tbody').innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') }
+document.querySelectorAll('th button').forEach((button, i) => {
+  button.onclick = () => { rows.sort((a, b) => a[i] > b[i] ? 1 : -1); button.closest('th').setAttribute('aria-sort', 'ascending'); draw() }
+})
+draw()
+</script>

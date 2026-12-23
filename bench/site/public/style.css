@@ -1,0 +1,80 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color: #1c2430; background: #fff }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 14px }
+h2 { font-size: 18px; margin: 26px 0 8px }
+h3 { font-size: 15px; margin: 8px 0 2px }
+p { margin: 0 0 10px }
+a { color: #0b5cad }
+small { color: #5b6675; display: block }
+.top { display: flex; align-items: center; gap: 22px; padding: 12px 28px; border-bottom: 1px solid #dfe4ea; background: #fff; position: sticky; top: 0; z-index: 5 }
+.top nav { display: flex; gap: 16px; flex: 1 }
+.top nav a, .cart, .logo { text-decoration: none; color: inherit }
+.logo { font-weight: 700; font-size: 18px }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px }
+footer { border-top: 1px solid #dfe4ea; background: #f6f8fa; padding: 22px 28px; color: #5b6675 }
+.columns { display: flex; gap: 60px }
+.columns a { display: block }
+.columns h2 { margin-top: 0; font-size: 15px }
+input, select, textarea, button, .button { font: inherit; padding: 6px 10px; border: 1px solid #b7c0cb; border-radius: 6px; background: #fff; color: inherit }
+input[type=checkbox], input[type=radio] { margin: 0 6px 0 0 }
+button, .button { cursor: pointer; text-decoration: none; display: inline-block }
+button:disabled { color: #98a2ae; background: #f1f3f5; cursor: default }
+.main { background: #14513f; border-color: #14513f; color: #fff }
+[aria-pressed=true], [aria-selected=true] { background: #e3efe9; border-color: #14513f }
+fieldset { border: 0; padding: 0; margin: 0 0 14px }
+legend { font-weight: 600; padding: 0 }
+fieldset label { display: block }
+.split { display: grid; grid-template-columns: 230px 1fr; gap: 34px }
+.split.issue, .split:has(aside) { grid-template-columns: 1fr 270px }
+.split.product { grid-template-columns: 420px 1fr }
+.product > img { width: 100%; height: auto }
+.filters > label { display: block; margin-bottom: 12px }
+.filters select, .filters input[type=number] { width: 100% }
+.cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px }
+.cards img { width: 100%; height: auto; border-radius: 8px }
+.cards p { margin: 0 0 4px }
+.plans > section { border: 1px solid #dfe4ea; border-radius: 8px; padding: 14px }
+.stars, .crumbs { color: #5b6675 }
+.price { font-size: 19px; font-weight: 600 }
+.plans .price { font-size: 15px }
+.badge, .chip { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #fbe2dd }
+.badge.soft { background: #dcebf7 }
+.chip { background: #e8ebf0 }
+.chip-bug, .chip-regression { background: #fbe2dd }
+.chip-feature { background: #dff0e2 }
+.chip-duplicate { background: #ece3f6 }
+.cookies { position: fixed; left: 0; right: 0; bottom: 0; background: #1c2430; color: #fff; padding: 16px 28px; z-index: 9 }
+.cookies button { color: #1c2430 }
+.cookies .main { color: #fff }
+.pages { display: flex; gap: 14px; align-items: center; margin-top: 18px }
+table { border-collapse: collapse; width: 100% }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e6eaef }
+th button { border: 0; padding: 0; font-weight: 600; background: none }
+.bar { display: flex; gap: 12px; align-items: center; margin: 10px 0; flex-wrap: wrap }
+[hidden] { display: none !important }
+.tabs button { border-radius: 6px 6px 0 0 }
+.menu { position: relative }
+.pop { position: absolute; top: 100%; left: 0; z-index: 4; background: #fff; border: 1px solid #b7c0cb; border-radius: 8px; padding: 12px; min-width: 210px; box-shadow: 0 8px 24px #0002 }
+.pop label { display: block }
+.list { list-style: none; margin: 4px 0; padding: 6px }
+.list li { padding: 6px 10px; cursor: pointer; border-radius: 4px }
+.list li:hover { background: #e3efe9 }
+.calendar td, .calendar th { padding: 2px; border: 0; text-align: center }
+.calendar td button { width: 38px }
+.comment { border: 1px solid #dfe4ea; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px }
+.stack { display: flex; flex-direction: column; gap: 12px; max-width: 560px }
+.stack > label:not(:has([type=checkbox])) input, .stack textarea, .stack > label select { display: block; width: 100% }
+.card { margin: 40px auto; max-width: 380px }
+.error { color: #b3261e }
+.good { color: #14513f; font-weight: 600 }
+span.error { display: block; font-size: 13px }
+.save { position: sticky; bottom: 0; background: #fff; padding: 12px 0; border-top: 1px solid #dfe4ea }
+#toast { position: fixed; right: 24px; bottom: 24px; background: #1c2430; color: #fff; padding: 12px 18px; border-radius: 8px; z-index: 20 }
+dialog { border: 0; border-radius: 10px; padding: 22px; min-width: 340px; box-shadow: 0 12px 50px #0005 }
+iframe { border: 1px solid #dfe4ea; border-radius: 8px; max-width: 100% }
+.frame { padding: 20px }
+.docs main { display: grid; grid-template-columns: 230px minmax(0, 720px); gap: 48px }
+.docs aside a { display: block; margin-bottom: 6px }
+blockquote { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid #dfe4ea }
+blockquote footer { background: none; border: 0; padding: 0 }
+pre { background: #f6f8fa; padding: 12px; border-radius: 8px; overflow: auto }

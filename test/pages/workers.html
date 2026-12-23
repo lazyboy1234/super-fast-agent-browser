@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>Workers</title>
+<h1>Workers</h1>
+<p>Plain: <span id=plain></span></p>
+<p>Shared: <span id=shared></span></p>
+<p>Service: <span id=service></span></p>
+<script src=lib.js></script>
+<script>
+const show = id => event => { $('#' + id).textContent = event.data }
+const plain = new Worker('worker.js')
+plain.onmessage = show('plain')
+plain.postMessage('')
+new SharedWorker('worker.js').port.onmessage = show('shared')
+navigator.serviceWorker.onmessage = show('service')
+navigator.serviceWorker.register('worker.js')
+navigator.serviceWorker.ready.then(ready => ready.active.postMessage(''))
+</script>

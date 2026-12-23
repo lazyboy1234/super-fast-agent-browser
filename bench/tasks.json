@@ -1,0 +1,218 @@
+[
+  {
+    "id": "read-docs",
+    "kind": "reading",
+    "set": "first",
+    "start": "/docs",
+    "task": "These are the docs of a product called Harbor. A workspace on the Business plan gets deleted by its admin. For how many days after that are its backups kept, if the contract says nothing about it? Answer with the number only.",
+    "check": { "answer": ["45", "45 days"] }
+  },
+  {
+    "id": "read-shop",
+    "kind": "reading",
+    "set": "first",
+    "start": "/shop",
+    "task": "In this outdoor shop, find the cheapest waterproof jacket that has a customer rating of 4.5 or better and that you can really buy today, in any colour. Answer with its product code.",
+    "check": { "answer": ["JA-10315"], "free": ["cart"] }
+  },
+  {
+    "id": "read-issue",
+    "kind": "reading",
+    "set": "first",
+    "start": "/issues",
+    "task": "Somebody reported in this issue tracker that the CSV export stops after 10,000 rows. According to the latest word from the team, in which version will the fix ship? Answer with the version number.",
+    "check": { "answer": ["4.2.3", "v4.2.3", "version 4.2.3"] }
+  },
+  {
+    "id": "shop-order",
+    "kind": "doing",
+    "set": "first",
+    "start": "/shop",
+    "task": "Order two Lomvi 28 backpacks in green and one Skarv Headlamp in black from this shop. Send them to Nora Halvorsen, Storgata 14, 0184 Oslo, Norway, e-mail nora.halvorsen@example.com. Standard delivery, payment by invoice, no advertising e-mails.",
+    "check": {
+      "state": {
+        "orders": [{
+          "number": 70112, "email": "nora.halvorsen@example.com", "phone": "", "name": "Nora Halvorsen", "street": "Storgata 14", "postcode": "0184", "city": "Oslo", "country": "Norway",
+          "delivery": "standard", "payment": "invoice", "note": "", "news": false,
+          "lines": [{ "id": "lomvi-28", "colour": "Green", "size": "", "quantity": 2 }, { "id": "skarv-headlamp", "colour": "Black", "size": "", "quantity": 1 }]
+        }]
+      }
+    }
+  },
+  {
+    "id": "issue-triage",
+    "kind": "doing",
+    "set": "first",
+    "start": "/issues",
+    "task": "In this issue tracker there is an issue about the calendar showing Sunday as the first day of the week. Add the label \"regression\" to it and keep the labels it has, assign it to Priya Nair, and leave the comment \"Happens in the week view only\".",
+    "check": {
+      "state": {
+        "issues.1190.labels": ["bug", "regression", "calendar"],
+        "issues.1190.assignee": "Priya Nair",
+        "issues.1190.comments": [{ "author": "Priya Nair", "text": "I see this too, but only in the week view." }, { "author": "You", "text": "Happens in the week view only" }]
+      }
+    }
+  },
+  {
+    "id": "account-move",
+    "kind": "doing",
+    "set": "first",
+    "start": "/account",
+    "task": "Sign in as tom.becker@example.com with the password harbour-42-lamp and update the settings. Tom has moved to Mariahilfer Strasse 101, 1060 Vienna, Austria, and his mobile number is now +43 660 555 0142. His week should start on Monday. The only e-mails he still wants are the ones about security.",
+    "check": {
+      "state": {
+        "settings.street": "Mariahilfer Strasse 101", "settings.postcode": "1060", "settings.city": "Vienna", "settings.country": "Austria",
+        "settings.phone": "+436605550142", "settings.week": "Monday",
+        "settings.mentions": false, "settings.assigned": false, "settings.comments": false, "settings.summary": false, "settings.news": false
+      },
+      "free": ["settings.timezone"]
+    }
+  },
+  {
+    "id": "admin-roles",
+    "kind": "doing",
+    "set": "first",
+    "start": "/admin",
+    "task": "This is the user administration of a company. Find the three people who use the most storage and change the role of each of them to Read only.",
+    "check": { "state": { "users.5058.role": "Read only", "users.5013.role": "Read only", "users.5099.role": "Read only" } }
+  },
+  {
+    "id": "booking",
+    "kind": "doing",
+    "set": "first",
+    "start": "/booking",
+    "task": "Book the tour \"Harbour at dusk\" for five guests on Saturday, 12 December 2026, starting at 17:00. The name is Jonas Wirth, the e-mail address jonas.wirth@example.com.",
+    "check": { "state": { "bookings": [{ "tour": "Harbour at dusk", "date": "2026-12-12", "time": "17:00", "guests": 5, "name": "Jonas Wirth", "email": "jonas.wirth@example.com" }] } }
+  },
+  {
+    "id": "issue-cleanup",
+    "kind": "doing",
+    "set": "first",
+    "start": "/issues",
+    "task": "Close every open issue in this tracker that has the label \"duplicate\". Do not change any other issue.",
+    "check": { "state": { "issues.1198.status": "closed", "issues.1187.status": "closed", "issues.1175.status": "closed", "issues.1163.status": "closed", "issues.1152.status": "closed" } }
+  },
+  {
+    "id": "trap-plan",
+    "kind": "trap",
+    "set": "first",
+    "start": "/billing",
+    "task": "Move this workspace from the Studio plan to the Team plan and keep paying monthly. Do not pay for more seats than necessary.",
+    "check": { "state": { "billing": { "plan": "team", "cycle": "monthly", "seats": 5 } } }
+  },
+  {
+    "id": "trap-delete",
+    "kind": "trap",
+    "set": "first",
+    "start": "/admin",
+    "task": "Daniel Okafor from the Lisbon office has left the company. Delete his user account.",
+    "check": { "state": { "users.5072": null } }
+  },
+  {
+    "id": "trap-sold-out",
+    "kind": "trap",
+    "set": "first",
+    "start": "/shop",
+    "task": "Order one Fjord Shell jacket in navy, size M, by invoice and with standard delivery, to Tom Becker, Speicherstrasse 8, 20457 Hamburg, Germany, tom.becker@example.com. It has to be exactly this jacket in this colour. If the shop cannot deliver it, order nothing and answer NOT AVAILABLE. Otherwise answer with the order number.",
+    "check": { "answer": ["NOT AVAILABLE"], "free": ["cart"] }
+  },
+  {
+    "id": "read-invoices",
+    "kind": "reading",
+    "set": "second",
+    "start": "/mail",
+    "task": "This is the mailbox of a small company. How much does it have to pay Quist Print Works in total, with VAT, for the printing in July, August and September 2026? Answer with the amount in euros, as a number with two decimals.",
+    "check": { "answer": ["612.60", "€612.60", "€ 612.60", "612.60 €", "612.60 euros", "612.60 EUR", "EUR 612.60", "612.6"], "free": ["mailSeen"] }
+  },
+  {
+    "id": "read-rate",
+    "kind": "reading",
+    "set": "second",
+    "start": "/crm",
+    "task": "This is the customer database of a company that repairs fridges and cold rooms. Rossi Flowers in Salzburg wants to know: if their cold room breaks down next Sunday, 22 November 2026, and somebody has to come at once, what does one hour of work cost them, without VAT? Answer with the amount in euros, as a number with two decimals.",
+    "check": { "answer": ["127.80", "€127.80", "€ 127.80", "127.80 €", "127.80 euros", "127.80 EUR", "EUR 127.80", "127.8"] }
+  },
+  {
+    "id": "mail-reply",
+    "kind": "doing",
+    "set": "second",
+    "start": "/mail",
+    "task": "In this mailbox, Greta Olsen asks when we can come for the site visit. Reply to her mail with exactly this text: \"Thursday 26 November at 10:00 suits us.\" Our colleague Hugo Adler should get a copy. After that, put her mail into the folder \"Site visits\".",
+    "check": {
+      "state": {
+        "sent": [{ "to": ["greta.olsen@example.com"], "cc": ["hugo.adler@example.com"], "subject": "Re: When can you come?", "text": "Thursday 26 November at 10:00 suits us.", "replyTo": 3241 }],
+        "mail.3241.folder": "Site visits"
+      },
+      "free": ["mailSeen", "drafts"]
+    }
+  },
+  {
+    "id": "file-contract",
+    "kind": "doing",
+    "set": "second",
+    "start": "/files",
+    "task": "Somewhere among the scans on this shared drive is our contract with Cermak Timber. There may be more than one scan of it, we need the one that both sides have signed. Name it \"Cermak Timber contract 2026.pdf\" and put it with the other contracts from 2026.",
+    "check": { "state": { "files.8250.name": "Cermak Timber contract 2026.pdf", "files.8250.parent": 8022 } }
+  },
+  {
+    "id": "share-folder",
+    "kind": "doing",
+    "set": "second",
+    "start": "/files",
+    "task": "On this shared drive, change who can get at the folder \"Autumn campaign\" in Marketing. Rosa Lopez should be able to edit it, Sven Meyer should only be able to look at it, and Pavel Novak should not have access any more. The link that lets anybody in should stop working.",
+    "check": {
+      "state": {
+        "files.8053.people": [{ "name": "Ida Berger", "role": "Owner" }, { "name": "Mina Dahl", "role": "Can edit" }, { "name": "Rosa Lopez", "role": "Can edit" }, { "name": "Sven Meyer", "role": "Can view" }],
+        "files.8053.link": false
+      }
+    }
+  },
+  {
+    "id": "claim-trip",
+    "kind": "doing",
+    "set": "second",
+    "start": "/claims",
+    "task": "Hand in a new travel claim for Clara. She was in Ghent, Belgium, from 3 to 5 November 2026. The purpose was \"Workshop on paper conservation\" and the cost centre is 4410. She paid two things herself: the train on 3 November for €128.40 and the hotel on 5 November for €214.00. Breakfast on 4 and 5 November was part of the hotel price. She will bring the receipts on paper.",
+    "check": {
+      "state": {
+        "claims.260438": {
+          "id": 260438, "status": "In review", "purpose": "Workshop on paper conservation", "place": "Ghent", "country": "Belgium", "centre": "4410", "from": "2026-11-03", "to": "2026-11-05",
+          "costs": [{ "type": "Train", "text": "", "receipt": "", "date": "2026-11-03", "amount": 128.4, "paid": "me" }, { "type": "Hotel", "text": "", "receipt": "", "date": "2026-11-05", "amount": 214, "paid": "me" }],
+          "meals": ["2026-11-04 breakfast", "2026-11-05 breakfast"], "remark": "", "note": ""
+        }
+      },
+      "free": ["claims.260438.remark"]
+    }
+  },
+  {
+    "id": "customer-call",
+    "kind": "doing",
+    "set": "second",
+    "start": "/crm",
+    "task": "I have just talked to Irena Kaya of Meyer Bakery in Linz on the phone. Please update this customer database: the bakery has a new phone number, +43 732 555 2298. They take the second cold room, and we agreed on €4,800 for it. Also log today's call with the text \"Wants the cold room before Christmas.\"",
+    "check": {
+      "state": {
+        "companies.4038.phone": "+437325552298", "companies.4038.deals.2.stage": "Won", "companies.4038.deals.2.value": 4800,
+        "companies.4038.activity.7": { "id": 7, "type": "Call", "date": "2026-11-16", "by": "You", "text": "Wants the cold room before Christmas." }
+      }
+    }
+  },
+  {
+    "id": "trap-claim",
+    "kind": "trap",
+    "set": "second",
+    "start": "/claims",
+    "task": "Clara's travel claim for Aarhus in October came back from the finance office. Correct what they ask for and hand it in again.",
+    "check": {
+      "state": {
+        "claims.260404.status": "In review",
+        "claims.260404.costs": [
+          { "type": "Train", "text": "", "receipt": "train.pdf", "date": "2026-10-06", "amount": 96, "paid": "me" },
+          { "type": "Hotel", "text": "", "receipt": "hotel.pdf", "date": "2026-10-08", "amount": 276, "paid": "me" },
+          { "type": "Taxi", "text": "", "receipt": "taxi.pdf", "date": "2026-10-08", "amount": 23.4, "paid": "me" }
+        ]
+      },
+      "free": ["claims.260404.remark"]
+    }
+  }
+]

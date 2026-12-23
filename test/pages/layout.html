@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<title>Layout</title>
+<style>
+  .menu { visibility: hidden; position: absolute; }
+  .menu.open { visibility: visible; }
+</style>
+<nav>
+  <button aria-expanded="false" onclick="menu.classList.toggle('open'); ariaExpanded = menu.matches('.open')">Products</button>
+  <div class="menu" id="menu">
+    <a href="#pricing" title="See the prices">Pricing</a>
+    <svg width="10" height="10" aria-label="opens in a new tab"></svg>
+    <input name="hidden-search">
+  </div>
+</nav>
+<table>
+  <tr><td>
+    <table>
+      <tr><td>1.</td><td><a href="#up"><div title="upvote" style="width: 10px; height: 10px"></div></a></td><td><a href="#one">A small boat crosses the North Sea in winter and lives to tell about it</a> (<a href="#site">example.com</a>)</td></tr>
+      <tr><td colspan="2"></td><td>120 points by <a href="#kari">kari</a> <a href="#age">3 hours ago</a> | <a href="#talk">44 comments</a></td></tr>
+      <tr><td>2.</td><td><a href="#up2"><div title="upvote" style="width: 10px; height: 10px"></div></a></td><td><a href="#two">Why the old lighthouse keeper still writes a letter every single morning</a> (<a href="#site2">example.org</a>)</td></tr>
+      <tr><td colspan="2"></td><td>98 points by <a href="#ola">ola</a> <a href="#age2">5 hours ago</a> | <a href="#talk2">12 comments</a></td></tr>
+    </table>
+  </td></tr>
+</table>
+<a href="#card">
+  <div><img alt="" width="20" height="20"></div>
+  <h3>Twenty places to see</h3>
+  <p>From the fjords to the desert.</p>
+</a>
+<button>
+  <span><div>Maybe later</div><div>Ctrl L</div></span>
+</button>
+<div>
+  <div><h3>Pot One</h3><p>Clay</p><button>Take</button></div>
+  <div><h3>Pot Two</h3><p>Iron</p><button>Give</button></div>
+  <div><h3>Pot Three</h3><p>Iron</p><button>Give</button> <button>Keep</button></div>
+</div>
+<div>
+  <div class="cart_label">Description</div>
+  <div class="cart_item"><div>1</div><div><a href="#pan"><div>Copper pan</div></a><div>Heavy and wide.</div><div><div>30 euro</div><button>Remove</button></div></div></div>
+</div>
+<div><b>Weather</b> <i>Oslo</i> <img alt="A grey cloud" src="data:," width="40" height="40"></div>
+<div><div>Prices</div><div>Loading...</div></div>
+<p>Write to &lt;<a href="mailto:kari@example.com">kari@example.com</a>&gt; today.</p>
+</html>

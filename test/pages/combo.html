@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><title>Trip</title>
+<style>[role=listbox] { border: 1px solid; width: 200px } [hidden] { display: none } #panel { width: 200px; padding: 6px; border: 1px solid; cursor: pointer }</style>
+<h1>Plan a trip</h1>
+<label for=to>Going to</label> <input id=to role=combobox aria-expanded=false aria-controls=cities autocomplete=off>
+<div id=cities role=listbox hidden></div>
+<div id=panel role=combobox aria-expanded=false aria-label=Class tabindex=0>Economy</div>
+<div id=classes role=listbox hidden><div role=option>Economy</div><div role=option>Business</div><div role=option>First</div></div>
+<p>Colour <button id=colour type=button>Pick a colour</button></p><div id=colours hidden><div>Red</div><div>Green</div><div>Blue</div></div>
+<label>Airport <input id=airport autocomplete=off></label><div id=airports role=listbox hidden></div>
+<button id=book>Book</button><p id=out></p>
+<script src=lib.js></script>
+<script>
+let city = '', wait
+$('#to').oninput = () => {
+  city = ''
+  clearTimeout(wait)
+  wait = setTimeout(async () => {
+    const found = await (await fetch('/search?q=' + encodeURIComponent($('#to').value))).json()
+    $('#cities').innerHTML = found.map(c => `<div role=option>${c}</div>`).join('')
+    $('#cities').hidden = !found.length
+    $('#to').setAttribute('aria-expanded', !!found.length)
+  }, 60)
+}
+$('#cities').onmousedown = event => {
+  event.preventDefault()
+  city = $('#to').value = event.target.textContent
+  $('#cities').hidden = true
+  $('#to').setAttribute('aria-expanded', false)
+}
+$('#to').onblur = () => { if (!city) $('#to').value = '' }
+$('#panel').onclick = () => { $('#classes').hidden = !$('#classes').hidden; $('#panel').setAttribute('aria-expanded', !$('#classes').hidden) }
+$('#classes').onclick = event => { $('#panel').textContent = event.target.textContent; $('#classes').hidden = true; $('#panel').setAttribute('aria-expanded', false) }
+// A menu without any sign that it is one, and a long list that only helps those who type.
+$('#colour').onclick = () => { $('#colours').hidden = !$('#colours').hidden }
+$('#colours').onclick = event => { $('#colour').textContent = event.target.textContent; $('#colours').hidden = true }
+const airports = [...Array.from({ length: 60 }, (_, i) => 'Airport ' + (i + 1)), 'Oslo Gardermoen', 'Oslo Torp']
+$('#airport').oninput = () => setTimeout(() => {
+  const asked = $('#airport').value.toLowerCase()
+  $('#airports').hidden = asked.length < 2
+  $('#airports').innerHTML = airports.filter(a => a.toLowerCase().includes(asked)).map(a => `<div role=option>${a}</div>`).join('')
+}, 120)
+$('#airports').onclick = event => { $('#airport').value = event.target.textContent; $('#airports').hidden = true }
+$('#book').onclick = () => {
+  save('trip', { city, class: $('#panel').textContent, colour: $('#colour').textContent, airport: $('#airport').value })
+  $('#out').textContent = city ? 'Booked' : 'Pick a city from the list'
+}
+</script>

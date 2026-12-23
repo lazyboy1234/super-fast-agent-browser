@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>Uploads</title>
+<h1>Uploads</h1>
+<form action=/save/visible method=post enctype=multipart/form-data><label>Your photo <input type=file name=photo></label><button>Send photo</button></form>
+<label style="border:1px solid;padding:4px">Attach contract<input type=file id=contract hidden></label>
+<button id=choose>Choose files</button>
+<div id=drop style="width:300px;height:80px;border:2px dashed">Drop files here</div>
+<ul id=got></ul>
+<script src=lib.js></script>
+<script>
+const take = (how, files) => {
+  const form = new FormData()
+  for (const file of files) form.append('file', file)
+  fetch('/save/' + how, { method: 'POST', body: form })
+  $('#got').innerHTML += [...files].map(f => `<li>${how}: ${f.name} (${f.size} bytes)</li>`).join('')
+}
+$('#contract').onchange = event => take('contract', event.target.files)
+$('#choose').onclick = () => {
+  const input = Object.assign(document.createElement('input'), { type: 'file', multiple: true })
+  input.onchange = () => take('chosen', input.files)
+  input.click()
+}
+$('#drop').ondragover = event => event.preventDefault()
+$('#drop').ondrop = event => { event.preventDefault(); take('dropped', event.dataTransfer.files) }
+</script>

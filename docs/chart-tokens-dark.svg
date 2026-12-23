@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 626" width="560" height="626" role="img" aria-labelledby="t" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title id="t">Tokens to finish a task, median, lower is better. agent_browser 30.5k, solved 40 of 40; browser-harness 61.6k, solved 40 of 40; chrome-devtools-axi 87.5k, solved 40 of 40; vercel-agent-browser 88.0k, solved 40 of 40; playwright-cli 92.7k, solved 40 of 40; playwright-mcp 96.1k, solved 40 of 40; chrome-devtools-mcp 141k, solved 40 of 40.</title>
+<text x="0" y="28" font-size="26" font-weight="700" fill="#f0f3f6">Tokens to finish a task</text>
+<text x="0" y="54" font-size="18" fill="#9198a1">Median. Shorter is better.</text>
+<text x="0" y="92" font-size="21" fill="#f0f3f6" font-weight="700">agent_browser<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.1.0</tspan></text>
+<text x="559" y="92" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 103h98.1q4 0 4 4v18q0 4 -4 4h-98.1z" fill="#ffd60a" stroke="none" stroke-width="1.5"/>
+<text x="114.1" y="123" font-size="21" font-weight="700" fill="#f0f3f6">30.5k</text>
+<text x="0" y="166" font-size="21" fill="#f0f3f6">browser-harness<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.1.16</tspan></text>
+<text x="559" y="166" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 177h202.1q4 0 4 4v18q0 4 -4 4h-202.1z" fill="#59626d"/>
+<text x="218.1" y="197" font-size="21" font-weight="500" fill="#f0f3f6">61.6k</text>
+<text x="0" y="240" font-size="21" fill="#f0f3f6">chrome-devtools-axi<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.1.46</tspan></text>
+<text x="559" y="240" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 251h288.7q4 0 4 4v18q0 4 -4 4h-288.7z" fill="#59626d"/>
+<text x="304.7" y="271" font-size="21" font-weight="500" fill="#f0f3f6">87.5k</text>
+<text x="0" y="314" font-size="21" fill="#f0f3f6">vercel-agent-browser<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.45.1</tspan></text>
+<text x="559" y="314" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 325h290.4q4 0 4 4v18q0 4 -4 4h-290.4z" fill="#59626d"/>
+<text x="306.4" y="345" font-size="21" font-weight="500" fill="#f0f3f6">88.0k</text>
+<text x="0" y="388" font-size="21" fill="#f0f3f6">playwright-cli<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.1.27</tspan></text>
+<text x="559" y="388" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 399h306.0q4 0 4 4v18q0 4 -4 4h-306.0z" fill="#59626d"/>
+<text x="322.0" y="419" font-size="21" font-weight="500" fill="#f0f3f6">92.7k</text>
+<text x="0" y="462" font-size="21" fill="#f0f3f6">playwright-mcp<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.0.88</tspan></text>
+<text x="559" y="462" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 473h317.3q4 0 4 4v18q0 4 -4 4h-317.3z" fill="#59626d"/>
+<text x="333.3" y="493" font-size="21" font-weight="500" fill="#f0f3f6">96.1k</text>
+<text x="0" y="536" font-size="21" fill="#f0f3f6">chrome-devtools-mcp<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">1.17.0</tspan></text>
+<text x="559" y="536" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
+<path d="M1 547h466.0q4 0 4 4v18q0 4 -4 4h-466.0z" fill="#59626d"/>
+<text x="482.0" y="567" font-size="21" font-weight="500" fill="#f0f3f6">141k</text>
+<text x="0" y="616" font-size="17" fill="#9198a1">claude-opus-5-6, effort low, measured 2026-12-23</text>
+</svg>

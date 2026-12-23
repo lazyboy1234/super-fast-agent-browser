@@ -1,0 +1,17 @@
+name: Idea
+description: Something your agent cannot do yet.
+labels: [idea]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to do?
+      description: The task, not the command you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today?
+    validations:
+      required: true

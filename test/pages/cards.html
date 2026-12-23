@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><title>Cards</title>
+<p id=out>nothing yet</p>
+<h2>Lamps</h2>
+<div>
+  <div><div><a href="#l1">Lamp One</a></div><p>Made by hand in a small shop near the harbour, wired for every country, with a cloth cable of two metres and a switch that clicks.</p><p>Comes in a box of recycled paper. The bulb is not part of the order, any bulb with the common thread fits.</p><div>In brass</div><div>€10</div><div><button>Remove</button></div></div>
+  <div><div><a href="#l2">Lamp Two</a></div><p>Made by hand in a small shop near the harbour, wired for every country, with a cloth cable of two metres and a switch that clicks.</p><p>Comes in a box of recycled paper. The bulb is not part of the order, any bulb with the common thread fits.</p><div>In steel</div><div>€20</div><div><button>Add</button></div></div>
+  <div><div><a href="#l3">Lamp Three</a></div><p>Made by hand in a small shop near the harbour, wired for every country, with a cloth cable of two metres and a switch that clicks.</p><p>Comes in a box of recycled paper. The bulb is not part of the order, any bulb with the common thread fits.</p><div>In wood</div><div>€30</div><div><button>Add</button></div></div>
+</div>
+<h2>Files</h2>
+<ul>
+  <li><div><button>Open</button></div><div>notes.txt</div><div>2 KB</div></li>
+  <li><div><button>Open</button></div><div>photo.png</div><div>90 KB</div></li>
+  <li><div>locked.zip</div><div>1 MB</div></li>
+</ul>
+<h2>Orders</h2>
+<table>
+  <tr><th>Order<th>City<th></tr>
+  <tr><td>7001<td>Oslo<td><button>Edit</button></tr>
+  <tr><td>7002<td>Rome<td><button>Edit</button> <button>Cancel</button></tr>
+  <tr><td>7003<td>Bern<td><button>Edit</button></tr>
+</table>
+<h2>Pots</h2>
+<div>
+  <div><h3>Pot One</h3><p>Clay</p><button>Take</button></div>
+  <div><h3>Pot Two</h3><p>Iron</p><button>Give</button></div>
+  <div><h3>Pot Three</h3><p>Iron</p><button>Give</button></div>
+</div>
+<h2>People</h2>
+<div><div><a href="#ada">Ada</a> <i>admin</i></div><div>since May <a href="#edit">Change</a> <button>Block</button></div></div>
+<h2>Shipping</h2><label>Street <input name=ship></label><button>Check</button>
+<h2>Billing</h2><label>Street <input name=bill></label><button>Check</button>
+<script src=lib.js></script>
+<script>
+for (const button of document.querySelectorAll('button')) button.onclick = () => {
+  const item = button.closest('tr,li,div div:has(a),div div:has(h3)')
+  const title = (item ? item.querySelector('a,h3,td,div + div') : button.previousElementSibling.previousElementSibling).textContent
+  save('did', { what: button.textContent, title })
+  $('#out').textContent = `did ${button.textContent}: ${title}`
+}
+</script>

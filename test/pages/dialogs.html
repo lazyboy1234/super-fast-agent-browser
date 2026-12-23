@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Dialogs</title>
+<h1>Dialogs</h1>
+<button onclick="alert('Low battery'); $('#out').textContent = 'alert closed'">Alert me</button>
+<button onclick="const yes = confirm('Delete 3 files?'); save('confirm', { yes }); $('#out').textContent = yes ? 'Deleted' : 'Kept'">Delete files</button>
+<button onclick="const name = prompt('New name?', 'draft'); save('prompt', { name }); $('#out').textContent = 'Name: ' + name">Rename</button>
+<button onclick="onbeforeunload = event => event.preventDefault(); $('#out').textContent = 'Leaving is guarded'">Guard this page</button>
+<button onclick="$('#modal').showModal()">Open settings</button>
+<p id=out></p>
+<dialog id=modal><h2>Settings</h2><label>Nickname <input></label><button onclick="$('#modal').close()">Save settings</button></dialog>
+<script src=lib.js></script>

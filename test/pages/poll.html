@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>Chat</title>
+<h1>Chat</h1>
+<button onclick="n++; $('#out').textContent = 'Sent ' + n; poll()">Send</button><p id=out></p>
+<script src=lib.js></script>
+<script>
+let n = 0
+const poll = () => fetch('/wait/2700').then(answer => answer.json())
+poll()
+</script>

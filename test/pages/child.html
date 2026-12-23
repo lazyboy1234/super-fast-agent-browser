@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>Child window</title>
+<script>if (location.search) alert('Hello from the new window')</script>
+<h1>Child window</h1>
+<button onclick="opener.postMessage('The child said yes', '*'); window.close()">Say yes and close</button>

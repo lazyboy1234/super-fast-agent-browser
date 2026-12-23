@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Virtual list</title>
+<h1>Ten thousand rows</h1>
+<div id=box style="height:400px;overflow:auto;position:relative"><div style="height:400000px"></div></div><p id=out></p>
+<script src=lib.js></script>
+<script>
+const box = $('#box')
+function draw() {
+  box.querySelectorAll('.row').forEach(row => row.remove())
+  const first = Math.floor(box.scrollTop / 40)
+  for (let i = first; i < Math.min(first + 11, 10000); i++) {
+    const row = Object.assign(document.createElement('div'), { className: 'row', innerHTML: `Row ${i + 1} <button>Open ${i + 1}</button>` })
+    row.style.cssText = `position:absolute;top:${i * 40}px;height:40px`
+    row.querySelector('button').onclick = () => { save('open', { row: i + 1 }); $('#out').textContent = 'Opened ' + (i + 1) }
+    box.append(row)
+  }
+}
+box.onscroll = draw
+draw()
+</script>

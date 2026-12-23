@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Your account</title>
+<h1>Your account</h1>
+<p>Welcome back, Ada.</p>
+<p><a href=/orders.csv>Export orders</a></p>
+<table><tr><th>Order<th>City<th>Sum<th></tr></table>
+<p id=out></p>
+<script src=lib.js></script>
+<script>
+for (const [order, city, sum] of [[1042, 'Oslo', '€120.00'], [1043, 'Lima', '€80.50'], [1044, 'Oslo', '€9.99'], [1045, 'Rome', '€310.00']]) {
+  $('table').insertAdjacentHTML('beforeend', `<tr id=order${order}><td>${order}<td>${city}<td>${sum}<td><button data-order=${order}>Delete</button></tr>`)
+}
+$('table').onclick = async event => {
+  const { order } = event.target.dataset
+  if (!order || !confirm(`Delete order ${order}?`)) return
+  await save('delete', { order: +order })
+  $('#order' + order).remove()
+  $('#out').textContent = `Order ${order} was deleted`
+}
+</script>

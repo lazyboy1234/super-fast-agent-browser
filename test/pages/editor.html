@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>Editor</title>
+<h1>Editor</h1>
+<div id=edit contenteditable=true role=textbox aria-label=Post style="border:1px solid;min-height:80px"><p>Old text</p></div>
+<button onclick="save('post', { text: $('#edit').innerText.trim() }); $('#out').textContent = 'Posted'">Post</button><p id=out></p>
+<script src=lib.js></script>

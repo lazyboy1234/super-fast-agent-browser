@@ -1,0 +1,33 @@
+body { margin: 0; background: #c9d2dc; font: 13px/1.5 Verdana, Tahoma, "DejaVu Sans", sans-serif; color: #222 }
+table { font-size: 13px }
+.frame { width: 980px; margin: 14px auto; background: #fff; border: 1px solid #7f93a8 }
+.banner { background: #1f3f66; color: #fff; font: bold 20px Georgia, serif; padding: 14px 18px; border-bottom: 4px solid #d8a02c }
+.banner span { font: 13px Verdana, "DejaVu Sans", sans-serif; margin-left: 12px }
+.side { width: 170px; background: #e8edf3; vertical-align: top; padding: 16px; border-right: 1px solid #b9c5d2 }
+.side a { display: block; margin: 6px 0 }
+.side p { margin-top: 30px; font-size: 11px; color: #555 }
+.content { vertical-align: top; padding: 16px 24px 30px; height: 540px }
+a { color: #0a3e8c }
+h1 { font: bold 20px Georgia, serif; color: #1f3f66; margin: 0 0 14px; border-bottom: 1px solid #b9c5d2; padding-bottom: 6px }
+h2 { font-size: 14px; margin: 18px 0 6px }
+.steps { width: 100%; margin-bottom: 14px }
+.steps td { background: #e8edf3; border: 1px solid #b9c5d2; padding: 6px 10px }
+.steps .now { background: #1f3f66; color: #fff; font-weight: bold }
+.data { width: 100%; border-collapse: collapse; margin: 12px 0 }
+.data th { background: #d5dee8; text-align: left; border: 1px solid #b9c5d2; padding: 5px 8px }
+.data td { border: 1px solid #d3dbe4; padding: 5px 8px }
+.data tr:nth-child(odd) td { background: #f6f8fa }
+.money { text-align: right; white-space: nowrap }
+.number { white-space: nowrap }
+.red { color: #b00000; font-weight: bold }
+.form { margin: 8px 0 }
+.form td { padding: 5px 10px 5px 0; vertical-align: middle }
+.label { width: 160px }
+.help { color: #666; font-size: 11px }
+input, select, textarea { font: 13px Verdana, "DejaVu Sans", sans-serif }
+input[type=submit] { padding: 3px 12px }
+.buttons { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 12px; border-top: 1px solid #b9c5d2 }
+.said { background: #e4f2df; border: 1px solid #7fae6d; padding: 8px 12px }
+.wrong { background: #fbe6e3; border: 1px solid #c4594b; padding: 8px 12px; margin-bottom: 12px }
+.wrong ul { margin: 4px 0; padding-left: 20px }
+.note { background: #fff6d8; border: 1px solid #d8a02c; padding: 8px 12px; margin: 10px 0 }

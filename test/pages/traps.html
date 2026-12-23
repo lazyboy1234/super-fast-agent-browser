@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><title>Traps</title>
+<style>
+#veil { position: absolute; left: 0; top: 0; width: 220px; height: 50px }
+.stage { position: relative; height: 60px; padding: 8px }
+</style>
+<h1>Traps</h1>
+<button id=off disabled>Publish</button> <label><input type=checkbox id=agree> I have read it</label>
+<div class=stage><button onclick="save('under')">Under the veil</button><div id=veil></div></div>
+<button id=toast>Reserve</button> <span id=note></span>
+<button id=twice>Delete account</button>
+<button id=late>Save later</button>
+<button onclick="fetch('/secret')">Ask for the secret</button> <button onclick="save('counted')">Count</button>
+<div class=stage><button onclick="save('moving'); this.textContent = 'Caught'" id=moving style="position:absolute;left:0;transition:left .3s">Catch me</button></div>
+<script src=lib.js></script>
+<script>
+$('#agree').onchange = event => setTimeout(() => { $('#off').disabled = !event.target.checked }, 200)
+$('#off').onclick = () => save('publish')
+$('#toast').onclick = async () => {
+  $('#note').textContent = 'Reserved!'
+  const answer = await post('/refuse/reserve', {})
+  if (!answer.ok) setTimeout(() => { $('#note').textContent = 'Sorry: ' + answer.status }, 50)
+}
+let armed = false
+$('#twice').onclick = event => { if (armed) { save('deleted'); event.target.textContent = 'Account deleted' } else { armed = true; event.target.textContent = 'Really delete?' } }
+$('#late').onclick = event => setTimeout(() => { save('late'); event.target.textContent = 'Saved after a while' }, 400)
+$('#moving').onmouseenter = event => { event.target.style.left = '10px' }
+setTimeout(() => { $('#moving').style.left = '40px' }, 0)
+</script>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Big page</title>
+<style>.row { display: flex; gap: 8px }</style>
+<h1>Big page</h1><p id=out>Nothing pressed</p><div id=rows></div>
+<script src=lib.js></script>
+<script>
+$('#rows').innerHTML = Array.from({ length: 1000 }, (_, i) => `<div class=row><a href=/r/${i}>Record ${i}</a><span>open since day ${i % 31}</span><b>${i * 7}</b><button>Press ${i}</button></div>`).join('')
+$('#rows').onclick = event => { if (event.target.tagName === 'BUTTON') $('#out').textContent = 'You did ' + event.target.textContent }
+</script>

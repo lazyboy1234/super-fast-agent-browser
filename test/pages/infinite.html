@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Feed</title>
+<style>#feed div { height: 60px }</style>
+<h1>Feed</h1><div id=feed></div><p id=end></p>
+<script src=lib.js></script>
+<script>
+let loading = false, count = 0, done = false
+async function more() {
+  if (loading || done) return
+  loading = true
+  const items = await (await fetch('/items?from=' + count)).json()
+  done = !items.length
+  if (done) $('#end').textContent = 'You have seen it all'
+  for (const text of items) $('#feed').append(Object.assign(document.createElement('div'), { textContent: text }))
+  count += items.length
+  loading = false
+}
+onscroll = () => { if (innerHeight + scrollY > document.documentElement.scrollHeight - 200) more() }
+more()
+</script>

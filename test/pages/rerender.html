@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>Notes</title>
+<div id=app></div>
+<script src=lib.js></script>
+<script>
+// Throws every node away on each key press and puts the caret back, as some old apps do.
+let text = '', saved = ''
+function draw() {
+  const caret = document.activeElement?.id === 'note' ? document.activeElement.selectionStart : null
+  $('#app').innerHTML = `<h1>Notes</h1><input id=note placeholder="Write a note"><button id=keep>Keep note</button><p>${text.length} letters</p><p>${saved}</p>`
+  const note = $('#note')
+  note.value = text
+  note.oninput = () => { text = note.value; draw() }
+  $('#keep').onclick = () => { save('note-kept', { text }); saved = 'Kept: ' + text; draw() }
+  if (caret !== null) { note.focus(); note.setSelectionRange(text.length, text.length) }
+}
+draw()
+</script>

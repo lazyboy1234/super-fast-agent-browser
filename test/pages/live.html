@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>Live prices</title>
+<h1>Live prices</h1>
+<p>Time: <span id=clock></span></p>
+<p>Ticker: <span id=ticker></span></p>
+<button onclick="save('buy'); this.nextElementSibling.textContent = 'Bought'">Buy</button> <span></span>
+<script src=lib.js></script>
+<script>
+setInterval(() => { $('#clock').textContent = new Date().toISOString() }, 50)
+let n = 0
+setInterval(() => { $('#ticker').innerHTML = `<b>${(100 + Math.sin(n++)).toFixed(2)}</b>` }, 30)
+</script>

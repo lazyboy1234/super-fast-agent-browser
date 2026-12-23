@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}, ${{ matrix.part }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ['24']
+        part: [cli, engine, honest, rest]
+        include:
+          - { os: ubuntu-latest, node: 22.4.0, part: cli }
+          - { os: ubuntu-latest, node: 22.4.0, part: engine }
+          - { os: ubuntu-latest, node: 22.4.0, part: honest }
+          - { os: ubuntu-latest, node: 22.4.0, part: rest }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      # The machines have Chrome. Linux gets a screen that nobody sees, for the tests that open a window.
+      - name: Tests
+        shell: bash
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          shopt -s extglob
+          files=("test/$PART.test.js") run=(node)
+          [ "$PART" != rest ] || files=(test/!(cli|engine|honest).test.js bench/*.test.mjs)
+          [ "$RUNNER_OS" != Linux ] || run=(xvfb-run -a node)
+          "${run[@]}" --test --test-concurrency=1 --test-reporter=spec "${files[@]}"

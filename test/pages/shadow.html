@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><title>Components</title>
+<h1>Components</h1>
+<my-card><span slot=title>Newsletter</span><my-field name="Your name"></my-field></my-card>
+<script src=lib.js></script>
+<script>
+customElements.define('my-field', class extends HTMLElement {
+  connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = `<label>${this.getAttribute('name')} <input></label>` }
+  get value() { return this.shadowRoot.querySelector('input').value }
+})
+customElements.define('my-card', class extends HTMLElement {
+  connectedCallback() {
+    const root = this.attachShadow({ mode: 'open' })
+    root.innerHTML = '<h2><slot name=title></slot></h2><slot></slot><button>Subscribe</button><p></p>'
+    root.querySelector('button').onclick = () => {
+      save('subscribe', { name: this.querySelector('my-field').value })
+      root.querySelector('p').textContent = 'Subscribed'
+    }
+  }
+})
+</script>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Windows</title>
+<h1>Windows</h1>
+<a href="/article.html" target=_blank>Open the article</a>
+<a href="{{other}}/note.html" target=_blank>Ask the bank</a>
+<button onclick="window.open('/child.html', 'child', 'width=500,height=400')">Open a small window</button>
+<button onclick="window.open('/child.html?greet')">Open a loud window</button>
+<p id=out>Nothing yet</p>
+<script>onmessage = event => { document.querySelector('#out').textContent = event.data }</script>

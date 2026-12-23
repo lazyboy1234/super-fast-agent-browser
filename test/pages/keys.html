@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Keys</title>
+<h1>Keys</h1>
+<form action=/save/enter method=post><input name=q aria-label=Query> <textarea name=more aria-label=More></textarea></form>
+<input id=pad aria-label=Pad>
+<p id=log></p>
+<script src=lib.js></script>
+<script>$('#pad').onkeydown = event => { $('#log').textContent += `${event.shiftKey ? 'S-' : ''}${event.ctrlKey ? 'C-' : ''}${event.key}/${event.code}/${event.keyCode} ` }</script>

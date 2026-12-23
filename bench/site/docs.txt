@@ -1,0 +1,211 @@
+=== getting-started | Getting started
+
+Create a workspace, invite your team and bring in your first project. Most teams are done in under an hour.
+
+## Create a workspace
+
+Choose a name and a region. The region decides where your data is stored and cannot be changed later. If you are not sure, take the one closest to most of your people.
+
+## Invite people
+
+Open Users, enter one e-mail address per line and choose a role. Invitations stay valid for 7 days. You can send them again at any time.
+
+## Bring in a project
+
+Harbor reads CSV and Excel files. Each row becomes one issue. The importer shows a preview of the first 50 rows before anything is saved.
+
+=== roles | Roles and permissions
+
+Every person has one role per workspace. A role decides what someone can see, change and delete.
+
+## The three roles
+
+| Role | Read | Write | Manage people
+| Admin | Yes | Yes | Yes
+| Editor | Yes | Yes | No
+| Read only | Yes | No | No
+
+## Guests
+
+Guests see single projects only. They do not need a seat on the Team and Business plans, up to 10 guests per project.
+
+## Suspended accounts
+
+A suspended person cannot sign in. Their issues, comments and files stay where they are.
+
+=== backup-and-restore | Backup and restore
+
+Harbor backs up every workspace on its own. This page explains what is saved, how long it is kept, how to bring things back, and what happens to backups when a workspace is closed.
+
+## What is in a backup
+
+A backup is a complete copy of a workspace at one point in time. It holds projects, issues, comments, labels, saved views, people with their roles, workspace settings and the history of every issue. Files that people have attached are part of the backup as well, with one exception: files larger than 2 GB are listed by name, but their content is not copied.
+
+Some things are left out on purpose. Sign-in sessions, access tokens and webhook secrets are never written to a backup, because a copy of them would be a risk. After a full restore everybody has to sign in again, and each integration needs a new token. Drafts that somebody has typed but not sent are not saved either, they only live in the browser of the person who wrote them.
+
+Search indexes and thumbnails are not part of a backup because Harbor can build them again. After a restore the search may miss results for a while. For a workspace with 100,000 issues this takes about 20 minutes.
+
+## When backups run
+
+A backup runs every night between 01:00 and 04:00 in the time zone of the workspace region. The exact minute differs from workspace to workspace, so that not everything starts at the same time. You can read when the last one ran under Settings, Backups.
+
+On the Business plan a second backup runs at noon. In addition, Harbor writes a change log that is copied every 15 minutes. With it you can go back to any quarter of an hour within the last 14 days. We call this point in time restore. It is not available on other plans.
+
+You can also start a backup by hand, for example before a large import. Backups started by hand count towards a limit of 5 per day. They are kept for as long as the nightly ones, and they do not replace them.
+
+A running backup does not lock anything. People can keep working. A change that is made while the backup runs may or may not be part of it, but a single issue is always saved as a whole, never half old and half new.
+
+## How long backups are kept
+
+How long a backup is kept depends on the plan the workspace is on at the time the backup is made. If you move to a larger plan, the backups you already have keep their old date. If you move to a smaller plan, existing backups are kept for as long as promised when they were made.
+
+| Plan | Nightly backups | Weekly backups | Point in time restore
+| Starter | None | None | No
+| Studio | 7 days | None | No
+| Team | 30 days | 8 weeks | No
+| Business | 90 days | 26 weeks | 14 days
+
+The backup of every Sunday counts as the weekly one. It is not a separate copy, it simply gets a later date of removal. On the first day of a month nothing special happens, there are no monthly backups. If you need to keep something for years, export it and store the file yourself.
+
+These times are upper limits as well as promises. When the date is reached, the backup is removed within 24 hours from all of our systems, including the second location. We cannot bring it back after that, not even for a fee, and support cannot make an exception.
+
+## Where backups are stored
+
+Backups are stored in the region of the workspace, in a different building than the live data. A second copy goes to another place in the same region. Data from a workspace in the European Union does not leave the European Union, neither live nor as a backup.
+
+Every backup is encrypted before it is written. Each workspace has a key of its own, and the keys are kept apart from the backups. On the Business plan you can bring your own key. If you withdraw that key, all backups that were made with it can no longer be read, by you or by us. Think twice before you do that, and make an export first.
+
+We test the backups. Once a week a random set of workspaces is restored into a closed area, counted, compared with the original and deleted again. No person looks at the content during this test. The results are published on the status page every quarter.
+
+## Restore a single thing
+
+Most of the time you do not need a backup at all. Deleted issues, comments and files go to the trash of the project first and stay there for 60 days. Everybody who can write in the project can take them out again: open the project, choose Trash in the menu, tick what you need, and choose Put back.
+
+If something is no longer in the trash, an admin can fetch it from a backup. Open Settings, Backups, choose a date and then Look inside. You see the projects as they were on that day. Choose an issue or a whole project and then Copy to workspace. The copy gets a new number, and the text Restored from backup is added to its title, so that nobody confuses it with a current one. The existing issues are not touched.
+
+Comments cannot be copied one by one. If you need a single comment, open the issue in the backup and read it there. You can copy the text from the window.
+
+Copying from a backup is recorded in the audit log, with the name of the admin, the date of the backup and the list of things that were copied.
+
+## Restore a whole workspace
+
+A full restore replaces everything in the workspace with the state of the backup. It is meant for rare cases, such as a script that changed thousands of issues. Everything that happened after the backup is gone from the workspace. For that reason Harbor makes one more backup right before it starts, so that you can go back.
+
+To begin, open Settings, Backups, choose a date and then Restore workspace. You have to type the name of the workspace to confirm. A second admin has to agree within 60 minutes, otherwise the request is dropped. If there is only one admin, support has to agree instead, which takes up to one working day.
+
+While the restore runs, the workspace is read only. People see a notice at the top of each page. How long it takes depends mostly on the number of files:
+
+| Size of the workspace | Usual time
+| Up to 10 GB | 10 minutes
+| Up to 100 GB | 45 minutes
+| Up to 1 TB | 5 hours
+| More than 1 TB | Ask support for a date
+
+You can also restore from the command line. The following two commands list the backups you have and restore one of them:
+
+$ harbor backups list --workspace northwind
+$ harbor backups restore 2026-11-14T02:10 --workspace northwind
+
+When the restore is done, all admins get an e-mail. Webhooks stay switched off until an admin turns them on again. That way other systems do not receive thousands of old events at once.
+
+## Restore into a new workspace
+
+If you are not sure which state you need, restore into a new workspace instead. The current one is not touched and people can keep working. The new workspace is called like the old one, followed by the date. It is free for 10 days. After that it needs a plan of its own, or it is removed.
+
+This is also the best way to try out a restore. We recommend one test every six months. Write down who does it, how long it took and what was missing. A plan that nobody has tried is a hope, not a plan.
+
+## Export instead of backup
+
+A backup can only be read by Harbor. If you want to look at your data without us, or keep it for many years, use an export. An export is a ZIP file with one JSON file per project, all attachments and a short description of the format. Open Settings, Export and choose what you need. Large exports take a while. You get an e-mail with a link once the file is ready, and the link works for 72 hours.
+
+Exports can run on a schedule as well, on the Team and the Business plan. Harbor then writes the file to a storage account of your own. The file is yours from that moment on. We do not remove old exports from your storage, and we do not count them.
+
+## When a workspace is deleted
+
+Only an admin can delete a workspace, and only after typing its name. From that moment nobody can open it any more, and billing stops at the end of the month. The live data is kept for another 10 days in case it was a mistake. During this time support can switch the workspace on again, exactly as it was. After the 10 days the live data is erased.
+
+Backups follow a schedule of their own once a workspace has been deleted. The times in the table further up no longer apply. Backups of a workspace on the Studio plan are erased together with the live data. On the Team plan they are kept for 21 days after the deletion. On the Business plan they are kept for 45 days after the deletion, unless your contract names a different period. Until then, support can restore the workspace from the last backup for an admin who can prove who they are. Workspaces on the Starter plan have no backups, so there is nothing to keep.
+
+If the law requires you to have the data erased earlier, write to us. We then erase the live data and all backups within 5 working days and send you a written confirmation. This step cannot be undone.
+
+## When you do not pay
+
+An unpaid invoice does not delete anything at once. We send a reminder after 7 days and another one after 14 days. After 30 days the workspace becomes read only. Backups keep running during that time. After 90 days without payment we treat the workspace as if an admin had deleted it, and the times from the section above apply.
+
+## Problems and answers
+
+If the page Settings, Backups shows a yellow mark, the last nightly backup did not finish. Harbor tries again every hour. You do not have to do anything unless the mark is still there after 24 hours. In that case write to support, and add the name of the workspace.
+
+If a restore stops with the message Not enough seats, the backup contains more active people than the plan has seats today. Add seats, or suspend people after the restore: Harbor offers both in the same window.
+
+If a file is missing after a restore, check its size first. Files above 2 GB are not part of a backup. If the file was smaller, look at the date: it may have been uploaded after the backup was made.
+
+If the times on the page look wrong by one or two hours, check the time zone in your own settings. Backups are listed in your time zone, but they run in the one of the workspace region.
+
+=== import-and-export | Import and export
+
+Move data into Harbor from other tools, and take it with you when you need it somewhere else.
+
+## Import from a file
+
+CSV and Excel files with up to 200,000 rows work. The first row has to contain the names of the columns. Match each column with a field and check the preview.
+
+## Export to CSV
+
+Open a project, choose the filter you need and then Export. The file uses commas and UTF-8. A download link works for 72 hours.
+
+## Export to Excel
+
+The Excel export contains one sheet per project. Dates are written as real dates, so that you can sort by them.
+
+=== notifications | Notifications
+
+Decide what reaches you by e-mail, on your phone and in the app.
+
+## E-mail
+
+You can switch each kind of e-mail on or off in your account settings. Security alerts are always recommended, because they tell you about sign-ins from new devices.
+
+## Quiet hours
+
+During quiet hours Harbor collects everything and sends one message afterwards. Quiet hours follow your own time zone.
+
+=== single-sign-on | Single sign-on
+
+Let people sign in with the account they already have at work. Part of the Business plan.
+
+## Set it up
+
+Add the address of your identity provider, upload its certificate and test it with one account. Certificates are checked every day, and admins get a warning 30 days before one runs out.
+
+## Keep a way in
+
+One admin should always have a password as a fallback. Otherwise a problem at your identity provider locks everybody out.
+
+=== api | API
+
+Everything you can do in Harbor can be done through the API as well.
+
+## Tokens
+
+Create a token under Settings, API. A token has the rights of the person who made it. Tokens that nobody has used for 90 days are switched off.
+
+## Limits
+
+You can send 600 requests per minute. After that the API answers with status 429 and says how long to wait.
+
+## Webhooks
+
+Harbor calls your address when something changes. It tries 8 times over 24 hours before it gives up.
+
+=== billing | Plans and billing
+
+Plans are paid per seat. You can change the plan and the number of seats at any time.
+
+## Seats
+
+A seat belongs to a person, not to a device. Suspended people do not need one. The Team plan and the Business plan have a smallest number of seats, which is shown when you switch.
+
+## Invoices
+
+Invoices are sent on the first day of the month. You can download them for 10 years.

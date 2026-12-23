@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>New contact</title>
+<h1>New contact</h1>
+<form action=/save/contact method=post>
+<div>First name</div><input name=fn>
+<div>E-mail: <input name="contact[0]"></div>
+<div><span>Phone</span> <input name=p placeholder=555-1234></div>
+<table><tr><td>City</td><td><input name=c7></td><td>Country</td><td><select name=k><option>Peru<option>Chad</select></td></tr></table>
+<div><input type=checkbox name=news> Send me news</div>
+<div><input type=checkbox name=call> Call me</div>
+<div><input type=radio name=when value=1> Mornings <input type=radio name=when value=2> Evenings</div>
+<button>Save</button>
+</form>
+<ul>
+<li><input type=checkbox><span>Buy milk</span><button onclick="this.parentElement.remove()">Delete</button></li>
+<li><input type=checkbox><span>Call Ada</span><button onclick="this.parentElement.remove()">Delete</button></li>
+</ul>

@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>Board</title>
+<style>.column { display: inline-block; vertical-align: top; width: 200px; min-height: 200px; border: 1px solid } #knob { position: absolute; left: 20px; top: 420px; width: 60px; height: 40px; background: #9cf } #goal { position: absolute; left: 400px; top: 400px; width: 100px; height: 80px; border: 1px solid }</style>
+<h1>Board</h1>
+<div class=column id=todo><h2>To do</h2><div class=card draggable=true id=card>Paint the door</div></div>
+<div class=column id=done><h2>Finished</h2></div>
+<p id=out></p>
+<button id=knob>Knob</button><div id=goal>Goal</div>
+<script src=lib.js></script>
+<script>
+const events = []
+$('#card').ondragstart = event => { events.push('start'); event.dataTransfer.setData('text/plain', 'card') }
+$('#card').ondragend = () => { events.push('end'); save('board', { events }) }
+$('#done').ondragenter = event => { events.push('enter'); event.preventDefault() }
+$('#done').ondragover = event => event.preventDefault()
+$('#done').ondrop = event => { event.preventDefault(); events.push('drop'); $('#done').append($('#' + event.dataTransfer.getData('text/plain'))) }
+$('#knob').onmousedown = () => {
+  onmousemove = event => { $('#knob').style.left = event.clientX - 30 + 'px'; $('#knob').style.top = event.clientY - 20 + 'px' }
+  onmouseup = event => {
+    onmousemove = onmouseup = null
+    const goal = $('#goal').getBoundingClientRect()
+    const hit = event.clientX > goal.left && event.clientX < goal.right && event.clientY > goal.top && event.clientY < goal.bottom
+    save('knob', { hit })
+    $('#out').textContent = hit ? 'In the goal' : 'Missed'
+  }
+}
+</script>
