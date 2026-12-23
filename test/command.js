@@ -27,7 +27,9 @@ export function command() {
   }
   const run = (steps, options) => start(steps, options).result
   const runFolder = join(home, 'run')
-  const pids = () => existsSync(runFolder) ? readdirSync(runFolder).filter(f => f.endsWith('.pid')).map(f => +readFileSync(join(runFolder, f), 'utf8')).filter(alive) : []
+  // A process takes its file away when it ends, so a file can be gone between the list and the read.
+  const pidIn = file => { try { return +readFileSync(join(runFolder, file), 'utf8') } catch { return 0 } }
+  const pids = () => existsSync(runFolder) ? readdirSync(runFolder).filter(f => f.endsWith('.pid')).map(pidIn).filter(pid => pid && alive(pid)) : []
   const end = async () => {
     await run(['stop', 'all'])
     rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })

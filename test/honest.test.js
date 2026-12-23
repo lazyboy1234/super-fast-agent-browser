@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:https'
-import { join } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { findChrome } from '../src/chrome.js'
@@ -99,7 +99,7 @@ test('the name of a downloaded file cannot speak as the tool', async () => {
   assert.doesNotMatch(out, /^step 2|[\u2028\u202e\ue004]/m)
   const path = /"(.*)"/.exec(line)[1]
   assert.equal(readFileSync(path, 'utf8'), 'a')
-  assert.ok(path.split('/').pop().length <= 84, path)
+  assert.ok(basename(path).length <= 84, path)
 })
 
 // ------------------------------------------------------------------ click
@@ -444,7 +444,7 @@ test('files are dropped on the words that were named, not given to the field bel
 })
 
 test('a file that is not there is not looked for in the network', async () => {
-  for (const name of ['./gone.html', 'gone.html', 'dist/gone.html', '../gone', join(it.home, 'gone.pdf')]) has(await fails(`open ${name}`, { cwd: it.home }), 'there is no file /')
+  for (const name of ['./gone.html', 'gone.html', 'dist/gone.html', '../gone', join(it.home, 'gone.pdf')]) has(await fails(`open ${name}`, { cwd: it.home }), `there is no file ${resolve(it.home, name)}`)
   has(await works(`open ${site.url}/gone.html`), '(HTTP 404)')
 })
 

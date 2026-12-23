@@ -48,7 +48,7 @@ text{font:20px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mono
 <text class="show" style="animation-name:r9" x="26" y="305" textLength="288" fill="#9aa4af">filled <tspan fill="#ffd60a">@2</tspan> Password="***"</text>
 <text class="show" style="animation-name:r10" x="26" y="334" textLength="756" fill="#9aa4af">clicked <tspan fill="#ffd60a">@3</tspan>[Log in], now at shop.example/orders, found "Welcome"</text>
 <text class="show" style="animation-name:r11" x="26" y="363" textLength="300" fill="#9aa4af">clicked <tspan fill="#ffd60a">@4</tspan>[Export orders]</text>
-<text class="show" style="animation-name:r12" x="26" y="392" textLength="744" fill="#9aa4af">downloaded "/home/sam/.agent_browser/downloads/orders.csv" (11</text>
-<text class="show" style="animation-name:r13" x="26" y="421" textLength="84" fill="#9aa4af">    KB)</text>
+<text class="show" style="animation-name:r12" x="26" y="392" textLength="696" fill="#9aa4af">downloaded "/home/sam/.agent_browser/downloads/orders.csv"</text>
+<text class="show" style="animation-name:r13" x="26" y="421" textLength="132" fill="#9aa4af">    (11 KB)</text>
 <text class="show" style="animation-name:r14" x="26" y="450" textLength="264" fill="#9aa4af">+ Your export is ready</text>
 </svg>

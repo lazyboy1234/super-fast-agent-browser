@@ -15,6 +15,7 @@ const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 
 function wrap(text) {
   const rows = []
+  text = text.replace(/(\(\d+) (\w+\))$/, '$1\u00a0$2') // a size stays on one line
   while (text.length > COLUMNS) {
     const space = text.lastIndexOf(' ', COLUMNS)
     const at = space > COLUMNS / 2 ? space : COLUMNS

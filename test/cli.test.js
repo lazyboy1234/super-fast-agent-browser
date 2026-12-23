@@ -763,7 +763,8 @@ test('a login outlives stop and a long rest, a private one does not', async () =
     has((await own.run(`use fresh\n${LOGIN()}\nstop all`, { env: { PASSWORD } })).out, 'found "Welcome back"', 'stopped')
     assert.ok(!existsSync(file))
     has((await own.run(`${LOGIN()}\nstop all`, { env: { PASSWORD } })).out, 'found "Welcome back"', 'stopped')
-    assert.equal(statSync(file).mode & 0o77, 0)
+    // Windows has no such bits, a file there gets the rights of the user's own folder.
+    if (process.platform !== 'win32') assert.equal(statSync(file).mode & 0o77, 0)
     assert.equal(JSON.parse(readFileSync(file, 'utf8')).length, 1)
 
     has((await own.run(account, { env: { AGENT_BROWSER_IDLE: '0.05' } })).out, 'Welcome back')

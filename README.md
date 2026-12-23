@@ -10,10 +10,8 @@
 <p align="center">
   <a href="https://github.com/lazyboy1234/agent_browser/stargazers"><img src="https://img.shields.io/github/stars/lazyboy1234/agent_browser?style=flat&color=ffd60a" alt="GitHub stars"></a>
   <a href="https://github.com/lazyboy1234/agent_browser/actions/workflows/ci.yml"><img src="https://github.com/lazyboy1234/agent_browser/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <!-- After the first release, move these two out of the comment. Before it they read "no releases or repo not found".
   <a href="https://github.com/lazyboy1234/agent_browser/releases/latest"><img src="https://img.shields.io/github/v/release/lazyboy1234/agent_browser?label=release" alt="Latest release"></a>
   <a href="https://github.com/lazyboy1234/agent_browser/releases/latest"><img src="https://img.shields.io/github/release-date/lazyboy1234/agent_browser?label=released" alt="Date of the latest release"></a>
-  -->
   <a href="https://github.com/lazyboy1234/agent_browser/commits/main"><img src="https://img.shields.io/github/last-commit/lazyboy1234/agent_browser" alt="Last commit"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lazyboy1234/agent_browser" alt="MIT licence"></a>
 </p>
