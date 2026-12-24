@@ -27,7 +27,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: agent_browser, Chrome, Node.js and your system.
-      placeholder: agent_browser 1.0.0, Chrome 159, Node 24, macOS 26
+      description: superfast, Chrome, Node.js and your system.
+      placeholder: superfast 1.0.0, Chrome 159, Node 24, macOS 26
     validations:
       required: true

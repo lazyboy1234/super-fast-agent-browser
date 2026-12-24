@@ -83,7 +83,7 @@ export class Act {
 
   need() {
     const { tab, session: { lost, why } } = this
-    if (tab && !this.session.allowed(tab.url)) throw new Failed(`${shortAddress(tab.url)} is open here, and it is not on the list of allowed sites (AGENT_BROWSER_ALLOW). Next: open URL`, { context: false })
+    if (tab && !this.session.allowed(tab.url)) throw new Failed(`${shortAddress(tab.url)} is open here, and it is not on the list of allowed sites (SUPERFAST_ALLOW). Next: open URL`, { context: false })
     if (tab) return tab
     const from = lost && lost !== 'about:blank' ? shortAddress(lost) : ''
     throw new Failed(from ? `no page is open any more${why ? `, ${why}` : ''}. Next: open ${from}` : 'no page is open. Next: open URL', { context: false })
@@ -327,7 +327,7 @@ export class Act {
   // Presses it, and is sure that it got the click.
   async click(control, options) {
     if (/^https?:/.test(control.href) && !this.session.allowed(control.href)) {
-      throw new Failed(`${this.label(control)} leads to ${shortAddress(control.href)}, which is not on the list of allowed sites (AGENT_BROWSER_ALLOW)`, { context: false })
+      throw new Failed(`${this.label(control)} leads to ${shortAddress(control.href)}, which is not on the list of allowed sites (SUPERFAST_ALLOW)`, { context: false })
     }
     let got, looked
     for (let looks = 0; looks < 4 && (!got || got.changed); looks++) {
@@ -615,7 +615,7 @@ export class Act {
     for (const t of tabs) for (const text of t.alerts?.splice(0) ?? []) out.push(`alert: ${quoted(text, 400)}`)
     for (const t of tabs) {
       if (!t.barred) continue
-      const to = `${shortAddress(t.barred)}, which is not on the list of allowed sites (AGENT_BROWSER_ALLOW)`
+      const to = `${shortAddress(t.barred)}, which is not on the list of allowed sites (SUPERFAST_ALLOW)`
       out.push(t.sent ? `the page opened ${to}. It was closed at once, but that site got the request` : `the page wanted to go to ${to}`)
       t.barred = t.sent = null
     }
@@ -674,7 +674,7 @@ export class Act {
     const asks = /just a moment|attention required|verify (that )?you are (a )?human|are you a (human|robot)|robot check|security check/i
     const frames = [...this.tab.frames.values()].some(f => /challenges\.cloudflare\.com|recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com|arkoselabs/.test(f.url || ''))
     if (!frames && !asks.test(view.title) && !view.lines.some(l => asks.test(plain(l)))) return ''
-    return 'this is a check against robots, and agent_browser does not solve those. Next: show, let a person pass it, then wait "text" --timeout 300. Or: use mine'
+    return 'this is a check against robots, and superfast does not solve those. Next: show, let a person pass it, then wait "text" --timeout 300. Or: use mine'
   }
 
   // Names, because handles mean nothing tomorrow.

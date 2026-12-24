@@ -1,14 +1,14 @@
 {
-  "name": "agent_browser",
-  "version": "0.1.0",
-  "description": "Lets coding agents use a real Chrome from the shell. Several steps in one call, and every step prints what changed.",
+  "name": "super-fast-agent-browser",
+  "version": "0.2.0",
+  "description": "Super Fast Agent Browser: a real Chrome for AI coding agents, from the shell. Many steps in one call, half the tokens of the next best browser tool.",
   "type": "module",
-  "bin": { "agent_browser": "bin/agent_browser.js" },
+  "bin": { "superfast": "bin/superfast.js" },
   "files": ["bin", "src", "skill"],
   "engines": { "node": ">=22.4.0" },
   "scripts": { "test": "node --test --test-concurrency=1 \"test/*.test.js\" \"bench/*.test.mjs\"" },
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/lazyboy1234/agent_browser.git" },
-  "homepage": "https://github.com/lazyboy1234/agent_browser",
-  "keywords": ["browser", "chrome", "agent", "automation", "cli", "mcp", "skill", "claude-code", "codex", "devtools-protocol"]
+  "repository": { "type": "git", "url": "git+https://github.com/lazyboy1234/super-fast-agent-browser.git" },
+  "homepage": "https://github.com/lazyboy1234/super-fast-agent-browser",
+  "keywords": ["agent-browser", "browser-automation", "ai-agents", "browser", "chrome", "agent", "automation", "cli", "mcp", "skill", "claude-code", "codex", "devtools-protocol"]
 }

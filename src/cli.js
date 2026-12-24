@@ -10,7 +10,7 @@ const SILENT = 15000
 
 export async function main(args) {
   const out = text => process.stdout.write(text + '\n')
-  // `agent_browser look | head` closes our output early, and that is fine.
+  // `superfast look | head` closes our output early, and that is fine.
   process.stdout.on('error', () => {})
   try {
     let session
@@ -40,11 +40,11 @@ export async function main(args) {
 }
 
 export const request = (steps, session) => ({
-  steps, session: session || ownSession(), secrets: secrets(steps), hidden: hidden(steps), cwd: process.cwd(), allow: process.env.AGENT_BROWSER_ALLOW,
+  steps, session: session || ownSession(), secrets: secrets(steps), hidden: hidden(steps), cwd: process.cwd(), allow: process.env.SUPERFAST_ALLOW,
 })
 
 // Agents that work at the same time must not share tabs, and most of them have an id of their own.
-const ownSession = () => process.env.AGENT_BROWSER_SESSION || process.env.CLAUDE_CODE_SESSION_ID || process.env.CODEX_THREAD_ID || 'main'
+const ownSession = () => process.env.SUPERFAST_SESSION || process.env.CLAUDE_CODE_SESSION_ID || process.env.CODEX_THREAD_ID || 'main'
 
 const textsOf = steps => steps.flatMap(s => [...s.words.map(w => w.t), ...Object.values(s.flags).filter(v => typeof v === 'string')])
 const used = steps => [...new Set(textsOf(steps).flatMap(namesIn))]
@@ -125,7 +125,7 @@ async function input() {
   const { stdin } = process
   if (stdin.isTTY) return 'help'
   let text = ''
-  const silent = setTimeout(() => stdin.destroy(new Misread('no steps came in. Use: agent_browser STEP, or agent_browser <<\'E\' ... E')), 10000)
+  const silent = setTimeout(() => stdin.destroy(new Misread('no steps came in. Use: superfast STEP, or superfast <<\'E\' ... E')), 10000)
   stdin.setEncoding('utf8')
   for await (const chunk of stdin) { clearTimeout(silent); text += chunk }
   clearTimeout(silent)
@@ -145,7 +145,7 @@ export async function send(request, { out, image, signal }) {
       return 3
     }
   }
-  throw new Error('the background process keeps ending. Next: agent_browser stop all, then try again')
+  throw new Error('the background process keeps ending. Next: superfast stop all, then try again')
 }
 
 function talk(socket, line, { out, image, signal }) {

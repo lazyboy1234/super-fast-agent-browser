@@ -9,6 +9,8 @@ const lines = readFileSync(from, 'utf8').split('\n').filter(Boolean).map(line =>
 // A run that broke is stored too, and done again on the next start: the last line counts.
 const runs = [...new Map(lines.map(run => [[run.arm, run.version, run.task, run.repeat].join('|'), run])).values()]
 const good = runs.filter(run => run.end !== 'error')
+// The tool was called agent_browser when it was measured. The result files stay as they were written.
+for (const run of runs) if (run.arm === 'agent_browser') run.arm = 'super-fast-agent-browser'
 const label = run => `${run.arm} ${run.version}`
 const names = [...new Set(good.map(label))].sort()
 const tasks = [...new Set(good.map(run => run.task))]

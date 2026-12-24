@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { PASSWORD, startSite } from './site.js'
 
-const HOME = process.env.AGENT_BROWSER_HOME = mkdtempSync(join(tmpdir(), 'agent_browser-test-'))
+const HOME = process.env.SUPERFAST_HOME = mkdtempSync(join(tmpdir(), 'superfast-test-'))
 const { findChrome, join_, launch, stop } = await import('../src/chrome.js')
 const { Browser, Tab } = await import('../src/browser.js')
 
@@ -891,7 +891,7 @@ test('a page stuck in a loop can be closed, and one that wants to stay too', asy
 test('joining a Chrome that already runs, without touching its tabs', async () => {
   const person = join(HOME, 'person'), data = join(person, process.platform === 'darwin' ? 'Library/Application Support/Google/Chrome' : '.config/google-chrome')
   const folder = data + (process.platform === 'darwin' ? ' Beta' : '-beta')
-  const theirs = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${folder}`, '--no-first-run', '--password-store=basic', '--use-mock-keychain', ...(process.env.AGENT_BROWSER_FLAGS || '').split(' ').filter(Boolean), site.url + '/article.html'], { stdio: 'ignore' })
+  const theirs = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${folder}`, '--no-first-run', '--password-store=basic', '--use-mock-keychain', ...(process.env.SUPERFAST_FLAGS || '').split(' ').filter(Boolean), site.url + '/article.html'], { stdio: 'ignore' })
   try {
     const note = join(folder, 'DevToolsActivePort')
     await until(() => existsSync(note) && readFileSync(note, 'utf8').includes('\n'), 'the port of the other Chrome', 20000)

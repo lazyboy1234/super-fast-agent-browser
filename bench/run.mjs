@@ -196,7 +196,7 @@ function sweep(local) {
 // The first request of an agent that has the tool, minus the same request without any instructions.
 async function firstRequest(name) {
   const id = `load-${process.pid}-${name || 'none'}`, local = mkdtempSync(join(tmpdir(), 'bench-')), arm = ARMS[name] || { command: 'browser' }
-  const side = await box('start', name || 'agent_browser', id)
+  const side = await box('start', name || 'super-fast-agent-browser', id)
   try {
     const child = agent(arm, 'Reply with the word ok.', systemPrompt(name, arm, name && side.skill), side, local)
     agents.add(child)
@@ -211,7 +211,7 @@ async function firstRequest(name) {
   }
 }
 
-const versions = Object.fromEntries(Object.keys(ARMS).map(name => [name, name === 'agent_browser' ? ourVersion() : ARMS[name].version]))
+const versions = Object.fromEntries(Object.keys(ARMS).map(name => [name, name === 'super-fast-agent-browser' ? ourVersion() : ARMS[name].version]))
 const key = run => [run.arm || run.name, run.task.id || run.task, run.repeat, run.version].join('|')
 const stored = existsSync(out) ? readFileSync(out, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)) : []
 const other = stored.find(run => run.settings && run.settings !== settings)

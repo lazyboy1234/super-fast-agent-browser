@@ -545,7 +545,7 @@ test('a form whose fields are called like parts of the page is read like any oth
 
 // ------------------------------------------------------------------ the list of allowed sites
 test('the list of allowed sites has no gaps', async () => {
-  const list = { env: { AGENT_BROWSER_ALLOW: '127.0.0.1' }, args: ['-s', 'listed'] }, seen = path => site.state.visits.filter(v => v.path === path).length
+  const list = { env: { SUPERFAST_ALLOW: '127.0.0.1' }, args: ['-s', 'listed'] }, seen = path => site.state.visits.filter(v => v.path === path).length
   // Loading another page ahead of time is opening it. A picture or a file from there is not.
   const pre = `<script type=speculationrules>{ "prefetch": [{ "source": "list", "urls": ["{{other}}/late/1"], "eagerness": "immediate" }], "prerender": [{ "source": "list", "urls": ["{{other}}/late/2"], "eagerness": "immediate" }] }</script><p>Rules</p>`
   await works(on(pre, 'wait 1s'), list)
@@ -556,7 +556,7 @@ test('the list of allowed sites has no gaps', async () => {
   await works(`open ${site.other}/note.html`, { args: ['-s', 'open'] })
   has(await fails('look', { env: list.env, args: ['-s', 'open'] }), 'not on the list of allowed sites')
 
-  const ports = { env: { AGENT_BROWSER_ALLOW: new URL(site.url).host }, args: ['-s', 'ports'] }
+  const ports = { env: { SUPERFAST_ALLOW: new URL(site.url).host }, args: ['-s', 'ports'] }
   await works(`open ${site.url}/note.html`, ports)
   has(await fails('open 127.0.0.1:9', ports), 'not on the list of allowed sites')
 })
@@ -568,7 +568,7 @@ test('a list from the very first command, on a page with frames in frames', asyn
     error.message += `\nAsked for: ${site.state.visits.map(v => v.path).filter(path => path.endsWith(inner) || path.endsWith(middle)).join(' ') || 'neither frame'}`
     throw error
   })
-  await works(on('<p>Plain</p>', 'look'), { env: { AGENT_BROWSER_ALLOW: '127.0.0.1' }, args: ['-s', 'nested'] })
+  await works(on('<p>Plain</p>', 'look'), { env: { SUPERFAST_ALLOW: '127.0.0.1' }, args: ['-s', 'nested'] })
 })
 
 test('use takes no name that leads out of its folder', async () => {
@@ -666,7 +666,7 @@ test('in a joined Chrome: other tabs are private, and what cannot be held back i
   const tls = made && createServer({ key: readFileSync(pem[0]), cert: readFileSync(pem[1]) }, (_, response) => response.end('Hello')).listen(0, '127.0.0.1')
   if (made) await new Promise(done => tls.on('listening', done))
   const names = [`MAP plain.example:80 127.0.0.1:${port}`, 'MAP plain.example:443 127.0.0.1:1', `MAP mixed.example 127.0.0.1:${port}`, ...made ? [`MAP wrong.example:80 127.0.0.1:${port}`, `MAP wrong.example:443 127.0.0.1:${tls.address().port}`] : []]
-  const flags = (process.env.AGENT_BROWSER_FLAGS || '').split(' ').filter(Boolean)
+  const flags = (process.env.SUPERFAST_FLAGS || '').split(' ').filter(Boolean)
   const chrome = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--password-store=basic', '--use-mock-keychain', `--host-resolver-rules=${names}`, ...flags, 'about:blank'], { stdio: 'ignore' })
   const joined = { args: ['-s', 'joined'] }, seen = path => site.state.visits.filter(v => v.path === path).length
   try {
@@ -686,7 +686,7 @@ test('in a joined Chrome: other tabs are private, and what cannot be held back i
     hasNot(await works('look\nwait 1s\ntabs', joined), 'report.csv', 'download')
 
     const popups = `<a target=_blank rel=noopener href="{{other}}/late/11">Link</a><button onclick="window.open('{{other}}/late/12')">Window</button><button onclick="window.open('{{other}}/late/13', '', 'noopener')">Alone</button>`
-    const env = { AGENT_BROWSER_ALLOW: '127.0.0.1' }
+    const env = { SUPERFAST_ALLOW: '127.0.0.1' }
     has(await fails(on(popups, 'click Link'), { ...joined, env }), 'not on the list of allowed sites')
     assert.equal(seen('/late/11'), 0)
     // A window that a script opens may be quicker than we are. Then it is closed, and that is said.

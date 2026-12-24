@@ -8,7 +8,7 @@ import { strokes } from './keys.js'
 import { oneLine } from './report.js'
 
 const PAGE_CODE = readFileSync(new URL('./page.js', import.meta.url), 'utf8')
-const WORLD = 'agent_browser'
+const WORLD = 'superfast'
 const WAIT_FOR = new Set(['Document', 'Script', 'XHR', 'Fetch', 'Stylesheet'])
 const DOCUMENTS = { patterns: [{ urlPattern: '*', resourceType: 'Document' }] }
 const FUNCTION = /^\s*(async\b\s*)?(function\b|\([^()]*\)\s*=>|[\w$]+\s*=>)/
@@ -303,7 +303,7 @@ export class Tab {
       send('Log.enable'),
       this.allowed && send('Fetch.enable', DOCUMENTS),
       send('Page.setLifecycleEventsEnabled', { enabled: true }),
-      send('Runtime.addBinding', { name: 'agent_browser_felt', executionContextName: WORLD }),
+      send('Runtime.addBinding', { name: 'superfast_felt', executionContextName: WORLD }),
       send('Page.addScriptToEvaluateOnNewDocument', { source: PAGE_CODE, worldName: WORLD, runImmediately: true }),
       // Frames must not wait for us: Chrome would then hold back every web worker too.
       send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: false, flatten: true, filter: [{ type: 'iframe' }] }),

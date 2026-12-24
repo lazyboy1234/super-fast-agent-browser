@@ -1,4 +1,4 @@
-$ agent_browser <<'E'
+$ superfast <<'E'
 open shop.example/login
 fill Email sam@shop.example
 fill Password $PASSWORD
@@ -10,5 +10,5 @@ filled @1 Email="sam@shop.example"
 filled @2 Password="***"
 clicked @3[Log in], now at shop.example/orders, found "Welcome"
 clicked @4[Export orders]
-downloaded "/home/sam/.agent_browser/downloads/orders.csv" (11 KB)
+downloaded "/home/sam/.superfast/downloads/orders.csv" (11 KB)
 + Your export is ready

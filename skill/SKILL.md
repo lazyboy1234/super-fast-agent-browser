@@ -1,10 +1,10 @@
 ---
-name: agent_browser
+name: super-fast-agent-browser
 description: Drive a real Chrome from the shell. Open pages, read them, click, fill in forms, log in, upload, download, check your own web app.
 ---
-One step: `agent_browser click "Sign in"`. Many steps in one call are better:
+One step: `superfast click "Sign in"`. Many steps in one call are better:
 
-agent_browser <<'E'
+superfast <<'E'
 open example.com/login
 fill Email me@example.com
 fill Password $PASSWORD

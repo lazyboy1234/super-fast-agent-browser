@@ -8,7 +8,7 @@ const here = name => fileURLToPath(new URL(name, import.meta.url))
 const [from = here('../bench/results/summary.json'), folder = here('.')] = process.argv.slice(2)
 const { date, model, arms } = JSON.parse(readFileSync(from, 'utf8'))
 
-const OURS = 'agent_browser'
+const OURS = 'super-fast-agent-browser'
 const THEMES = {
   light: { ink: '#14171a', soft: '#59636e', grey: '#adb5bd', edge: '#14171a' },
   dark: { ink: '#f0f3f6', soft: '#9198a1', grey: '#59626d', edge: 'none' },

@@ -159,7 +159,7 @@
       }
     },
     {
-      "name": "agent_browser",
+      "name": "super-fast-agent-browser",
       "version": "0.1.0",
       "solved": 40,
       "runs": 40,

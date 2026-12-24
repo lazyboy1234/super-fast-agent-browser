@@ -9,13 +9,13 @@ The best report is a small HTML file that shows the problem. If you cannot make 
 You need Node.js 22.4 or newer and Chrome. There is nothing to install and nothing to build.
 
 ```bash
-git clone https://github.com/lazyboy1234/agent_browser
-cd agent_browser
-node bin/agent_browser.js open example.com
+git clone https://github.com/lazyboy1234/super-fast-agent-browser
+cd super-fast-agent-browser
+node bin/superfast.js open example.com
 npm test
 ```
 
-Set `AGENT_BROWSER_HOME` to an empty folder while you work, so your own logins stay out of it. Run `node bin/agent_browser.js stop all` after a change: the background process keeps the old code until it ends.
+Set `SUPERFAST_HOME` to an empty folder while you work, so your own logins stay out of it. Run `node bin/superfast.js stop all` after a change: the background process keeps the old code until it ends.
 
 A few rules keep the tool small:
 

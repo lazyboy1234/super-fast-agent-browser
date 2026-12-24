@@ -7,7 +7,7 @@ const pw = (name, input) => [`mcp__playwright__browser_${name}`, input]
 const dt = (name, input) => [`mcp__chrome-devtools__${name}`, { pageId: 1, ...input }]
 
 const STEPS = {
-  'agent_browser': [sh(`agent_browser <<'E'\nopen ${PAGE}\ncheck Green\nclick "Add to cart"\nE`)],
+  'super-fast-agent-browser': [sh(`superfast <<'E'\nopen ${PAGE}\ncheck Green\nclick "Add to cart"\nE`)],
   'vercel-agent-browser': [sh(`agent-browser open ${PAGE}`), sh('agent-browser snapshot -i'), sh('agent-browser find label Green check; agent-browser find role button click --name "Add to cart"')],
   'playwright-cli': [sh(`playwright-cli open ${PAGE}`), sh(`playwright-cli click "getByLabel('Green')"; playwright-cli click "getByRole('button', { name: 'Add to cart' })"`)],
   'playwright-mcp': [pw('navigate', { url: PAGE }), sh('grep -h Add .playwright-mcp/*.yml'), pw('click', { element: 'Green', target: 'input[value=Green]' }), pw('click', { element: 'Add to cart', target: '#buy button' })],

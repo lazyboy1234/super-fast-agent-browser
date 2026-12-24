@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import { startSite } from './site.js'
 
 const LISTS = +process.env.LISTS || 80, FROM = +process.env.FROM || 0
-const HOME = process.env.AGENT_BROWSER_HOME = mkdtempSync(join(tmpdir(), 'agent_browser-test-'))
+const HOME = process.env.SUPERFAST_HOME = mkdtempSync(join(tmpdir(), 'superfast-test-'))
 const { launch } = await import('../src/chrome.js')
 const { Browser } = await import('../src/browser.js')
 const { Handles } = await import('../src/handles.js')

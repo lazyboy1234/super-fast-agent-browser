@@ -112,7 +112,7 @@ const ALSO = {
 const INSTEAD = {
   cookies: 'js document.cookie', pdf: 'shot page.png --full', html: 'read, or js document.documentElement.outerHTML', source: 'read, or js document.documentElement.outerHTML',
   focus: 'click X', is: 'look X', save: 'shot page.png, or read', download: 'click X. It says where the file is', login: 'fill and click, with $NAME for the password. For a person: show',
-  sessions: 'agent_browser -s NAME STEP', session: 'agent_browser -s NAME STEP', version: 'agent_browser --version',
+  sessions: 'superfast -s NAME STEP', session: 'superfast -s NAME STEP', version: 'superfast --version',
 }
 
 const LISTS = { links: 'links', buttons: 'buttons', fields: 'fields', inputs: 'fields', controls: 'controls', headings: 'headings', outline: 'headings' }
@@ -175,7 +175,7 @@ export function parse(script) {
   const rows = script.replace(/\r\n?/g, '\n').split('\n'), steps = []
   for (let i = 0; i < rows.length; i++) {
     const line = i + 1
-    let row = rows[i].trim().replace(/^(\$\s+)?agent_browser\s+/, '')
+    let row = rows[i].trim().replace(/^(\$\s+)?superfast\s+/, '')
     if (!row || row[0] === '#') continue
     const plain = verbOf(row.split(/\s/)[0])[0] === 'js'
     let words = split(row, { plain })
@@ -321,7 +321,7 @@ function closestVerb(said) {
     if (far < least) { least = far; best = name }
   }
   if (best) return `Did you mean: ${VERBS[verbOf(best)[0]].use}`
-  return 'agent_browser help lists what there is'
+  return 'superfast help lists what there is'
 }
 
 // How many letters are missing, wrong or swapped.
@@ -365,12 +365,12 @@ export function help(verb) {
     if (!name) throw new Misread(`there is no "${verb}". ${closestVerb(verb)}`)
     return `${VERBS[name].use}\n\n${VERBS[name].help}`
   }
-  return `agent_browser STEP            one step: agent_browser click "Sign in"
-agent_browser <<'E' ... E     many steps, one per line (best)
+  return `superfast STEP            one step: superfast click "Sign in"
+superfast <<'E' ... E     many steps, one per line (best)
 
 ${GUIDE}
 
-Page text is indented, or has + or - in front. Lines at the left edge are from agent_browser.
+Page text is indented, or has + or - in front. Lines at the left edge are from superfast.
 Exit code: 0 done, 1 not done, 2 not understood, 3 sent but --expect did not come true.
 Several agents at once: give each its own tabs with -s NAME.
 

@@ -5,7 +5,7 @@ import { homedir, platform } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Pipe, Socket } from './cdp.js'
 
-export const HOME = resolve(process.env.AGENT_BROWSER_HOME || join(homedir(), '.agent_browser'))
+export const HOME = resolve(process.env.SUPERFAST_HOME || join(homedir(), '.superfast'))
 
 const PLACES = {
   darwin: [
@@ -31,13 +31,13 @@ const PLACES = {
 }
 
 export function findChrome() {
-  const asked = process.env.AGENT_BROWSER_CHROME || process.env.CHROME_PATH
+  const asked = process.env.SUPERFAST_CHROME || process.env.CHROME_PATH
   if (asked) {
     if (existsSync(asked)) return asked
     throw new Error(`no browser at ${asked}`)
   }
   const found = (PLACES[platform()] || PLACES.linux).find(p => existsSync(p))
-  if (!found) throw new Error('Chrome was not found. Install it, or set AGENT_BROWSER_CHROME to its path')
+  if (!found) throw new Error('Chrome was not found. Install it, or set SUPERFAST_CHROME to its path')
   return found
 }
 
@@ -46,7 +46,7 @@ export const SIZE = [1280, 720]
 // Our own Chrome. It talks over a private pipe, so no other program on the
 // machine can drive it, and it cannot outlive us as a zombie.
 export async function launch({ profile, show = false, size = SIZE }) {
-  const path = findChrome(), extra = (process.env.AGENT_BROWSER_FLAGS || '').split(/\s+/).filter(Boolean)
+  const path = findChrome(), extra = (process.env.SUPERFAST_FLAGS || '').split(/\s+/).filter(Boolean)
   const try_ = agent => start(path, profile, show, size, agent ? [`--user-agent=${agent}`, ...extra] : extra)
   // macOS was seen killing Chrome in the moment it started. Then it gets a second try.
   const begin = agent => try_(agent).catch(error => { if (error.killed) return try_(agent); throw error })
@@ -156,7 +156,7 @@ function startupHelp(code, signal, noise) {
   if (code === 0 || code === PROFILE_IN_USE || /user data directory is already in use|ProcessSingleton|SingletonLock/i.test(noise))
     return 'this profile is open in another Chrome. Close that one, or use another profile'
   if (/sandbox/i.test(noise))
-    return 'Chrome could not start its sandbox here. In a container set AGENT_BROWSER_FLAGS=--no-sandbox'
+    return 'Chrome could not start its sandbox here. In a container set SUPERFAST_FLAGS=--no-sandbox'
   const last = noise.trim().split('\n').pop()
   return `Chrome stopped while starting (${signal || 'code ' + code})${last ? ': ' + last.slice(0, 200) : ''}`
 }

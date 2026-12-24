@@ -9,13 +9,13 @@ const npm = 'RIVALS/node_modules'
 const python = 'RIVALS/uv/browser-harness/lib/python3.12/site-packages/browser_harness'
 
 export const ARMS = {
-  'agent_browser': {
+  'super-fast-agent-browser': {
     version: 'this repo',
-    command: 'agent_browser',
-    file: 'REPO/bin/agent_browser.js',
+    command: 'superfast',
+    file: 'REPO/bin/superfast.js',
     skill: 'REPO/skill',
-    env: { AGENT_BROWSER_HOME: 'RUN/home/.agent_browser', AGENT_BROWSER_CHROME: 'RUN/bin/chrome' },
-    stop: 'agent_browser stop',
+    env: { SUPERFAST_HOME: 'RUN/home/.superfast', SUPERFAST_CHROME: 'RUN/bin/chrome' },
+    stop: 'superfast stop',
   },
   'vercel-agent-browser': {
     version: '0.45.1',

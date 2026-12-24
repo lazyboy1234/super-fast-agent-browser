@@ -19,7 +19,7 @@ const ID = createHash('sha256').update(HOME).digest('hex').slice(0, 12)
 function writing(work) {
   try { return work() } catch (error) {
     if (!/^(EACCES|EPERM|EROFS)$/.test(error.code)) throw error
-    throw new Error(`cannot write in ${HOME} (${error.code}). Next: set AGENT_BROWSER_HOME to a folder you can write to`)
+    throw new Error(`cannot write in ${HOME} (${error.code}). Next: set SUPERFAST_HOME to a folder you can write to`)
   }
 }
 
@@ -27,18 +27,18 @@ let made
 export function runFolder() {
   if (made) return made
   let dir = join(HOME, 'run')
-  if (dir.length > 85) dir = join(tmpdir(), 'agent_browser-' + ID)
+  if (dir.length > 85) dir = join(tmpdir(), 'superfast-' + ID)
   writing(() => mkdirSync(dir, { recursive: true, mode: 0o700 }))
   if (!WINDOWS) {
     const { uid, mode } = lstatSync(dir)
-    if (uid !== process.getuid()) throw new Error(`${dir} belongs to another user. Set AGENT_BROWSER_HOME to a folder of your own`)
+    if (uid !== process.getuid()) throw new Error(`${dir} belongs to another user. Set SUPERFAST_HOME to a folder of your own`)
     if (mode & 0o077) chmodSync(dir, 0o700)
   }
   return made = dir
 }
 
 const numbers = () => WINDOWS ? [1] : readdirSync(runFolder()).flatMap(f => /^(\d+)\.sock$/.exec(f)?.[1] ?? []).map(Number).sort((a, b) => b - a)
-const address = n => WINDOWS ? `\\\\.\\pipe\\agent_browser-${ID}` : join(runFolder(), n + '.sock')
+const address = n => WINDOWS ? `\\\\.\\pipe\\superfast-${ID}` : join(runFolder(), n + '.sock')
 const pidFile = n => join(runFolder(), n + '.pid')
 
 function dial(n) {
@@ -46,7 +46,7 @@ function dial(n) {
     const socket = connect(address(n))
     socket.once('connect', () => { socket.removeAllListeners('error'); resolve(Object.assign(socket, { number: n })) })
     socket.once('error', error => {
-      if (error.code === 'EPERM' || error.code === 'EACCES') reject(new Error(`this shell may not talk to the background process (${error.code} on ${address(n)}). If it is a sandbox, allow agent_browser to run outside it`))
+      if (error.code === 'EPERM' || error.code === 'EACCES') reject(new Error(`this shell may not talk to the background process (${error.code} on ${address(n)}). If it is a sandbox, allow superfast to run outside it`))
       else resolve(null)
     })
   })
@@ -68,7 +68,7 @@ export async function reachOrStart() {
       const file = writing(() => openSync(log, 'w', 0o600))
       const child = spawn(process.execPath, [fileURLToPath(new URL('./server.js', import.meta.url))], {
         detached: true, windowsHide: true, cwd: HOME, stdio: ['ignore', file, file],
-        env: { ...process.env, AGENT_BROWSER_HOME: HOME }, // it runs in another folder
+        env: { ...process.env, SUPERFAST_HOME: HOME }, // it runs in another folder
       })
       child.once('error', error => { failed = error.message })
       child.once('exit', () => { running = false })

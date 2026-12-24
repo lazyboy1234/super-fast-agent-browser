@@ -85,7 +85,7 @@ test('open', async () => {
   has(await open('late/800'), 'This page took its time.')
   has(await open('slow.html'), 'Dashboard', '[New project]')
   has(await open('article.html --find "What you need"'), '# What you need', 'A warm coat')
-  has(await open('robot'), 'this is a check against robots, and agent_browser does not solve those')
+  has(await open('robot'), 'this is a check against robots, and superfast does not solve those')
   has(await open('orders.csv'), 'downloaded ', 'orders')
 
   const closed = await new Promise(done => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => done(`127.0.0.1:${port}`)) }) })
@@ -567,7 +567,7 @@ test('an error of the page before is not one of the page that is open now', asyn
 })
 
 test('only the allowed sites', async () => {
-  const fenced = { ...as('fenced'), env: { AGENT_BROWSER_ALLOW: '127.0.0.1' } }, kept = 'not on the list of allowed sites (AGENT_BROWSER_ALLOW)'
+  const fenced = { ...as('fenced'), env: { SUPERFAST_ALLOW: '127.0.0.1' } }, kept = 'not on the list of allowed sites (SUPERFAST_ALLOW)'
   const other = site.other.slice(7), visits = path => site.state.visits.filter(v => v.path === path).length
   const before = visits('/note.html'), cards = visits('/card.html')
   has(await fails(1, `open ${site.other}/card.html`, fenced), kept)
@@ -648,7 +648,7 @@ test('use: a fresh browser, a profile, a Chrome that listens', async () => {
   has(await fails(2, ['use', 'no/such/name']), 'can not be the name of a profile')
   has(await fails(1, 'use 1', other), 'no Chrome answers at')
 
-  const profile = join(it.home, 'theirs'), flags = (process.env.AGENT_BROWSER_FLAGS || '').split(' ').filter(Boolean)
+  const profile = join(it.home, 'theirs'), flags = (process.env.SUPERFAST_FLAGS || '').split(' ').filter(Boolean)
   const theirs = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--password-store=basic', '--use-mock-keychain', ...flags, 'about:blank'], { stdio: 'ignore' })
   try {
     const port = join(profile, 'DevToolsActivePort')
@@ -695,7 +695,7 @@ test('a background process that was killed is replaced, and the lost page is nam
 
 // ------------------------------------------------------------------ MCP
 test('the MCP server', async t => {
-  const child = spawn(process.execPath, [BIN, 'mcp'], { env: { ...process.env, AGENT_BROWSER_HOME: it.home, AGENT_BROWSER_SESSION: '', SECRET: 'swordfish', DEV_TOKEN: 'tk_99zz88yy' } })
+  const child = spawn(process.execPath, [BIN, 'mcp'], { env: { ...process.env, SUPERFAST_HOME: it.home, SUPERFAST_SESSION: '', SECRET: 'swordfish', DEV_TOKEN: 'tk_99zz88yy' } })
   t.after(() => child.kill())
   const waiting = new Map()
   let text = '', id = 0
@@ -709,7 +709,7 @@ test('the MCP server', async t => {
   const call = script => ask('tools/call', { name: 'browser', arguments: { script } }).then(m => m.result)
 
   const { result } = await ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
-  assert.equal(result.serverInfo.name, 'agent_browser')
+  assert.equal(result.serverInfo.name, 'superfast')
   assert.deepEqual(result.capabilities, { tools: {} })
   send({ method: 'notifications/initialized' })
   const { tools } = (await ask('tools/list')).result
@@ -767,7 +767,7 @@ test('a login outlives stop and a long rest, a private one does not', async () =
     if (process.platform !== 'win32') assert.equal(statSync(file).mode & 0o77, 0)
     assert.equal(JSON.parse(readFileSync(file, 'utf8')).length, 1)
 
-    has((await own.run(account, { env: { AGENT_BROWSER_IDLE: '0.05' } })).out, 'Welcome back')
+    has((await own.run(account, { env: { SUPERFAST_IDLE: '0.05' } })).out, 'Welcome back')
     assert.ok(!existsSync(file))
     for (const end = Date.now() + 20000; own.pids().length && Date.now() < end;) await sleep(200)
     assert.deepEqual(own.pids(), [])

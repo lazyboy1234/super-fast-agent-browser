@@ -5,14 +5,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const BIN = fileURLToPath(new URL('../bin/agent_browser.js', import.meta.url))
+export const BIN = fileURLToPath(new URL('../bin/superfast.js', import.meta.url))
 
 export const alive = pid => { try { process.kill(pid, 0); return true } catch { return false } }
 
 export function command() {
   const home = realpathSync(mkdtempSync(join(tmpdir(), 'ab-')))
-  const { CLAUDE_CODE_SESSION_ID, CODEX_THREAD_ID, AGENT_BROWSER_SESSION, AGENT_BROWSER_ALLOW, ...env } = process.env
-  env.AGENT_BROWSER_HOME = home
+  const { CLAUDE_CODE_SESSION_ID, CODEX_THREAD_ID, SUPERFAST_SESSION, SUPERFAST_ALLOW, ...env } = process.env
+  env.SUPERFAST_HOME = home
 
   // start('look') or start(['fill', 'Email', 'x']) or start('open x\nlook'): several lines go in on stdin.
   const start = (steps, { env: more, bin = BIN, args = [], cwd } = {}) => {

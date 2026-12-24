@@ -1262,7 +1262,7 @@
     if (!event.isTrusted) return
     const [hit] = event.composedPath(), ok = !aimed || sameUse(aimed, hit)
     if (event.type === 'pointerdown') { pressed = { left: false, acted: false }; dress() }
-    globalThis.agent_browser_felt?.(JSON.stringify({ type: event.type, ok, by: ok ? '' : describe(hit) }))
+    globalThis.superfast_felt?.(JSON.stringify({ type: event.type, ok, by: ok ? '' : describe(hit) }))
   }
   // What the page did between the press and the click. A field that is left may push things away: then the
   // button has not been used yet. Words that change before that are the answer of a button that acts on the press.

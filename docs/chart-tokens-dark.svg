@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 626" width="560" height="626" role="img" aria-labelledby="t" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
-<title id="t">Tokens to finish a task, median, lower is better. agent_browser 30.5k, solved 40 of 40; browser-harness 61.6k, solved 40 of 40; chrome-devtools-axi 87.5k, solved 40 of 40; vercel-agent-browser 88.0k, solved 40 of 40; playwright-cli 92.7k, solved 40 of 40; playwright-mcp 96.1k, solved 40 of 40; chrome-devtools-mcp 141k, solved 40 of 40.</title>
+<title id="t">Tokens to finish a task, median, lower is better. super-fast-agent-browser 30.5k, solved 40 of 40; browser-harness 61.6k, solved 40 of 40; chrome-devtools-axi 87.5k, solved 40 of 40; vercel-agent-browser 88.0k, solved 40 of 40; playwright-cli 92.7k, solved 40 of 40; playwright-mcp 96.1k, solved 40 of 40; chrome-devtools-mcp 141k, solved 40 of 40.</title>
 <text x="0" y="28" font-size="26" font-weight="700" fill="#f0f3f6">Tokens to finish a task</text>
 <text x="0" y="54" font-size="18" fill="#9198a1">Median. Shorter is better.</text>
-<text x="0" y="92" font-size="21" fill="#f0f3f6" font-weight="700">agent_browser<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.1.0</tspan></text>
+<text x="0" y="92" font-size="21" fill="#f0f3f6" font-weight="700">super-fast-agent-browser<tspan dx="8" font-size="17" font-weight="400" fill="#9198a1">0.1.0</tspan></text>
 <text x="559" y="92" font-size="18" text-anchor="end" fill="#9198a1">solved 40 of 40</text>
 <path d="M1 103h98.1q4 0 4 4v18q0 4 -4 4h-98.1z" fill="#ffd60a" stroke="none" stroke-width="1.5"/>
 <text x="114.1" y="123" font-size="21" font-weight="700" fill="#f0f3f6">30.5k</text>

@@ -10,7 +10,7 @@ import { VERSION, claim, release } from './door.js'
 import { redactor } from './report.js'
 import { Session } from './session.js'
 
-const IDLE = (+process.env.AGENT_BROWSER_IDLE || 30) * 60000
+const IDLE = (+process.env.SUPERFAST_IDLE || 30) * 60000
 const newer = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0
 
 class Host {

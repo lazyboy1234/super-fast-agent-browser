@@ -29,7 +29,7 @@ test('many commands at once start one background process', async () => {
 test('it outlives the shell that started it', { skip: windows }, async () => {
   await works(['stop', 'all'])
   await until(() => !it.pids().length, 'the old process to end')
-  const shell = spawn('bash', ['-c', `"${process.execPath}" "${BIN}" open ${site.url}; kill -HUP -- -$$`], { detached: true, stdio: 'ignore', env: { ...process.env, AGENT_BROWSER_HOME: it.home, AGENT_BROWSER_SESSION: 'main' } })
+  const shell = spawn('bash', ['-c', `"${process.execPath}" "${BIN}" open ${site.url}; kill -HUP -- -$$`], { detached: true, stdio: 'ignore', env: { ...process.env, SUPERFAST_HOME: it.home, SUPERFAST_SESSION: 'main' } })
   await new Promise(done => shell.on('close', done))
   const [pid] = it.pids()
   assert.ok(alive(pid))
@@ -79,7 +79,7 @@ test('a newer command replaces an idle older process, but not one at work', asyn
   for (const part of ['bin', 'src', 'package.json']) cpSync(new URL('../' + part, import.meta.url), join(copy, part), { recursive: true })
   const manifest = JSON.parse(readFileSync(join(copy, 'package.json')))
   writeFileSync(join(copy, 'package.json'), JSON.stringify({ ...manifest, version: '99.0.0' }))
-  const bin = join(copy, 'bin', 'agent_browser.js')
+  const bin = join(copy, 'bin', 'superfast.js')
   const busy = it.start('wait 3s', { args: ['-s', 'busy'] })
   await works(['open', site.url], { args: ['-s', 'busy'] })
   const during = await it.run(['open', site.url], { bin })
@@ -124,12 +124,12 @@ test('long output arrives whole, also through a slow pipe', { skip: windows }, a
   await works(['open', `${site.url}/long`])
   const { out } = await works(['read', '--max', '1000000'])
   assert.match(out, /Line 3000 of a page that is very long$/)
-  const { stdout } = spawnSync('bash', ['-c', `"${process.execPath}" "${BIN}" read --max 1000000 | (sleep 1; wc -l)`], { encoding: 'utf8', env: { ...process.env, AGENT_BROWSER_HOME: it.home, AGENT_BROWSER_SESSION: 'main' } })
+  const { stdout } = spawnSync('bash', ['-c', `"${process.execPath}" "${BIN}" read --max 1000000 | (sleep 1; wc -l)`], { encoding: 'utf8', env: { ...process.env, SUPERFAST_HOME: it.home, SUPERFAST_SESSION: 'main' } })
   assert.equal(+stdout, out.split('\n').length)
 })
 
 test('quotes survive the shell', { skip: windows }, async () => {
-  const env = { ...process.env, AGENT_BROWSER_HOME: it.home, AGENT_BROWSER_SESSION: 'main', NAME: 'Zoe', ab: BIN, node: process.execPath }
+  const env = { ...process.env, SUPERFAST_HOME: it.home, SUPERFAST_SESSION: 'main', NAME: 'Zoe', ab: BIN, node: process.execPath }
   await works(['open', `${site.url}/join.html`])
   const shells = ['bash', 'zsh', 'sh'].filter(s => spawnSync(s, ['-c', 'exit 0']).status === 0)
   const value = 'document.forms[0].about.value'
@@ -153,7 +153,7 @@ test('quotes survive the shell', { skip: windows }, async () => {
 
 const root = process.platform === 'linux' && spawnSync('unshare', ['-r', 'true']).status === 0
 test('who runs it as root is told once that Chrome has no sandbox then', { skip: !root }, async () => {
-  const other = command(), env = { ...process.env, AGENT_BROWSER_HOME: other.home, AGENT_BROWSER_SESSION: 'main' }
+  const other = command(), env = { ...process.env, SUPERFAST_HOME: other.home, SUPERFAST_SESSION: 'main' }
   const open = () => spawnSync('unshare', ['-r', process.execPath, BIN, 'open', 'about:blank'], { env, encoding: 'utf8' }).stdout
   try {
     assert.match(open(), /^\(you are root, and Chrome has no sandbox then.*\nabout:blank$/m)
@@ -164,9 +164,9 @@ test('who runs it as root is told once that Chrome has no sandbox then', { skip:
 test('a home folder that cannot be written is named', { skip: windows || process.getuid() === 0 }, async () => {
   const folder = mkdtempSync(join(tmpdir(), 'ab-')), home = join(folder, 'home')
   const says = async () => {
-    const { code, out } = await it.run('look', { env: { AGENT_BROWSER_HOME: home } })
+    const { code, out } = await it.run('look', { env: { SUPERFAST_HOME: home } })
     assert.equal(code, 1, out)
-    assert.equal(out, `cannot write in ${home} (EACCES). Next: set AGENT_BROWSER_HOME to a folder you can write to`)
+    assert.equal(out, `cannot write in ${home} (EACCES). Next: set SUPERFAST_HOME to a folder you can write to`)
   }
   try {
     chmodSync(folder, 0o500)
@@ -177,21 +177,21 @@ test('a home folder that cannot be written is named', { skip: windows || process
     await says()
   } finally {
     for (const dir of [folder, home]) if (existsSync(dir)) chmodSync(dir, 0o700)
-    await it.run('stop all', { env: { AGENT_BROWSER_HOME: home } })
+    await it.run('stop all', { env: { SUPERFAST_HOME: home } })
     rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   }
 })
 
 test('a home folder may be given from the current folder', async () => {
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'ab-'))), near = { cwd, env: { AGENT_BROWSER_HOME: 'here' } }
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'ab-'))), near = { cwd, env: { SUPERFAST_HOME: 'here' } }
   try {
     await works(`open ${site.url}/note.html`, near)
     assert.deepEqual(readdirSync(cwd), ['here'])
     assert.ok(!existsSync(join(cwd, 'here', 'here')))
-    assert.match((await works('look', { env: { AGENT_BROWSER_HOME: join(cwd, 'here') } })).out, /Your bank may ask/)
+    assert.match((await works('look', { env: { SUPERFAST_HOME: join(cwd, 'here') } })).out, /Your bank may ask/)
   } finally {
     await it.run('stop all', near)
-    await it.run('stop all', { env: { AGENT_BROWSER_HOME: join(cwd, 'here', 'here') } })
+    await it.run('stop all', { env: { SUPERFAST_HOME: join(cwd, 'here', 'here') } })
     rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   }
 })

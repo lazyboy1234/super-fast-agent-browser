@@ -27,7 +27,7 @@ export const VERBS = {
     // No site ends in .html, and an address begins with its site.
     else if (/^(\.{0,2}[/\\]|~([/\\]|$))/.test(text) || (/\.(html?|pdf|svg|txt)$/i.test(text) && (!url || /^[^/\\?#:]+$/.test(text)))) quit(`there is no file ${file}`)
     if (!url) quit(`${quoted(text)} is not an address. Use: open shop.example/login`, { code: 2 })
-    if (!session.allowed(url)) quit(`${shortAddress(url)} is not on the list of allowed sites (AGENT_BROWSER_ALLOW)`)
+    if (!session.allowed(url)) quit(`${shortAddress(url)} is not on the list of allowed sites (SUPERFAST_ALLOW)`)
     const { tab } = session.here || await session.open()
     if (tab.dialog) await tab.answer(true)
     act.go()
@@ -433,7 +433,7 @@ export const VERBS = {
     await session.leave()
     Object.assign(session, { which, fresh, lost: null })
     act.play('use', asked)
-    const what = which === 'mine' ? 'your own Chrome' : port || address ? `the Chrome at ${which}` : fresh ? 'a fresh browser without logins' : which === 'main' ? 'the own browser of agent_browser' : `the profile ${quoted(which)}`
+    const what = which === 'mine' ? 'your own Chrome' : port || address ? `the Chrome at ${which}` : fresh ? 'a fresh browser without logins' : which === 'main' ? 'the own browser of superfast' : `the profile ${quoted(which)}`
     act.say(`using ${what} (${oneLine(browser.version || 'Chrome')}). Next: open URL`)
   },
 
@@ -1008,7 +1008,7 @@ function unreachable(error, url) {
   if (/CERT/.test(error)) return `the certificate of ${host} is not valid (${error}), so this may not be the real site`
   if (/SSL/.test(error)) return `${host} does not speak https (${error}). To go on without encryption: open http://${host}`
   if (/FILE_NOT_FOUND/.test(error)) return `there is no file ${where}`
-  if (/BLOCKED_BY_CLIENT/.test(error)) return `${where} leads to a site that is not on the list of allowed sites (AGENT_BROWSER_ALLOW)`
+  if (/BLOCKED_BY_CLIENT/.test(error)) return `${where} leads to a site that is not on the list of allowed sites (SUPERFAST_ALLOW)`
   if (/^no answer/.test(error)) return `${where} did not open: ${error}. Next: open ${where} --timeout 90`
   return `${where} did not open: ${error}`
 }

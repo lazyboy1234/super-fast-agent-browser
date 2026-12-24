@@ -1,0 +1,63 @@
+{
+ "at": "2026-12-23",
+ "steps": "open a product, choose Green, add it to the cart",
+ "repeats": 10,
+ "tools": [
+  {
+   "name": "vercel-agent-browser",
+   "version": "0.45.1",
+   "median": 148,
+   "fastest": 134,
+   "slowest": 185,
+   "times": [150, 140, 134, 136, 147, 140, 149, 149, 159, 185]
+  },
+  {
+   "name": "browser-harness",
+   "version": "0.1.16",
+   "median": 536,
+   "fastest": 523,
+   "slowest": 568,
+   "times": [528, 523, 535, 567, 568, 541, 534, 530, 537, 544]
+  },
+  {
+   "name": "super-fast-agent-browser",
+   "version": "0.2.0",
+   "median": 644,
+   "fastest": 601,
+   "slowest": 731,
+   "times": [709, 731, 624, 601, 656, 650, 631, 637, 620, 659]
+  },
+  {
+   "name": "chrome-devtools-mcp",
+   "version": "1.17.0",
+   "median": 702,
+   "fastest": 655,
+   "slowest": 719,
+   "times": [718, 670, 710, 690, 655, 696, 706, 719, 704, 700]
+  },
+  {
+   "name": "playwright-mcp",
+   "version": "0.0.88",
+   "median": 1780,
+   "fastest": 1737,
+   "slowest": 1805,
+   "times": [1785, 1764, 1787, 1750, 1737, 1759, 1782, 1801, 1778, 1805]
+  },
+  {
+   "name": "chrome-devtools-axi",
+   "version": "0.1.46",
+   "median": 3451,
+   "fastest": 3352,
+   "slowest": 3533,
+   "times": [3533, 3478, 3446, 3488, 3372, 3449, 3450, 3451, 3475, 3352]
+  },
+  {
+   "name": "playwright-cli",
+   "version": "0.1.27",
+   "median": 4714,
+   "fastest": 4545,
+   "slowest": 5107,
+   "times": [4690, 4951, 5078, 4949, 5107, 4738, 4653, 4678, 4687, 4545]
+  }
+ ]
+}

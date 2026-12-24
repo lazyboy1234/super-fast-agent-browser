@@ -8,7 +8,7 @@ import { randomPage } from './random.js'
 import { startSite } from './site.js'
 
 const PAGES = +process.env.PAGES || 60, FROM = +process.env.FROM || 0
-const HOME = process.env.AGENT_BROWSER_HOME = mkdtempSync(join(tmpdir(), 'agent_browser-test-'))
+const HOME = process.env.SUPERFAST_HOME = mkdtempSync(join(tmpdir(), 'superfast-test-'))
 const { launch } = await import('../src/chrome.js')
 const { Browser } = await import('../src/browser.js')
 

@@ -1,8 +1,10 @@
 # How the benchmark works
 
+> The tool was called `agent_browser` when these runs were made. Version 0.2.0 changed its name, its command and its settings, not how it works. The result files and the conversations still say `agent_browser`.
+
 A coding agent gets a task on a website and one browser tool. Code then looks at the server and decides whether the task was done. The question is: how often does it succeed, and how much does the agent have to read to get there?
 
-We make one of the tools in this test, and we wrote the test. So everything is here: site, tasks, checker, runner and one line per run in [`results/opus-low.jsonl`](results/opus-low.jsonl). The whole conversation of every run is in `benchmark-conversations.tar.gz` on the [release page](https://github.com/lazyboy1234/agent_browser/releases/tag/v0.1.0). Please check it, and see [where you could disagree](#where-you-could-disagree).
+We make one of the tools in this test, Super Fast Agent Browser, and we wrote the test. So everything is here: site, tasks, checker, runner and one line per run in [`results/opus-low.jsonl`](results/opus-low.jsonl). The whole conversation of every run is in `benchmark-conversations.tar.gz` on the [release page](https://github.com/lazyboy1234/super-fast-agent-browser/releases/tag/v0.1.0). Please check it, and see [where you could disagree](#where-you-could-disagree).
 
 ## The site
 
@@ -48,7 +50,7 @@ A run that hits the limit of 60 model replies or 10 minutes is a failure. A run 
 
 | Tool | Version | How the agent uses it | Instructions it gets | Size |
 |---|---|---|---|--:|
-| agent_browser | 0.1.0+681b5fbc | shell | its skill | 1,317 |
+| super-fast-agent-browser | 0.1.0+681b5fbc | shell | its skill | 1,317 |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) (Vercel) | 0.45.1 | shell | its skill, which sends the agent to the guide built into the command | 3,306 |
 | [@playwright/cli](https://github.com/microsoft/playwright-cli) | 0.1.27 | shell | its skill, with the reference files | 17,720 |
 | [@playwright/mcp](https://github.com/microsoft/playwright-mcp) | 0.0.88 | MCP, plus the shell to read the files its answers point to | 25 tool definitions | 19,187 |
@@ -104,8 +106,8 @@ Measured on 23 December 2026 with claude-opus-5-6, effort low. Medians over all 
 
 | tool | solved | 95% range | input tokens | output tokens | tool calls | characters printed | seconds | cost per run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| agent_browser 0.1.0+681b5fbc | 16 of 16 | 81 to 100% | 55,415 | 1,003 | 8 | 9,642 | 36.0 | $0.082 |
-| agent_browser 0.1.0+1f494b62, before the review | 16 of 16 | 81 to 100% | 52,117 | 1,127 | 8 | 9,631 | 29.1 | $0.093 |
+| super-fast-agent-browser 0.1.0+681b5fbc | 16 of 16 | 81 to 100% | 55,415 | 1,003 | 8 | 9,642 | 36.0 | $0.082 |
+| super-fast-agent-browser 0.1.0+1f494b62, before the review | 16 of 16 | 81 to 100% | 52,117 | 1,127 | 8 | 9,631 | 29.1 | $0.093 |
 | browser-harness 0.1.16 | 16 of 16 | 81 to 100% | 100,217 | 1,885 | 6 | 20,800 | 94.0 | $0.150 |
 | chrome-devtools-axi 0.1.46 | 16 of 16 | 81 to 100% | 211,112 | 1,617 | 11 | 38,785 | 81.6 | $0.245 |
 | chrome-devtools-mcp 1.17.0 | 16 of 16 | 81 to 100% | 216,479 | 2,393 | 22 | 27,910 | 32.2 | $0.298 |
@@ -117,8 +119,8 @@ Measured on 23 December 2026 with claude-opus-5-6, effort low. Medians over all 
 
 | tool | solved | 95% range | input tokens | output tokens | tool calls | characters printed | seconds | cost per run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| agent_browser 0.1.0+681b5fbc | 24 of 24 | 86 to 100% | 23,128 | 511 | 4 | 6,199 | 18.8 | $0.050 |
-| agent_browser 0.1.0+1f494b62, before the review | 24 of 24 | 86 to 100% | 23,451 | 574 | 4 | 6,157 | 16.5 | $0.051 |
+| super-fast-agent-browser 0.1.0+681b5fbc | 24 of 24 | 86 to 100% | 23,128 | 511 | 4 | 6,199 | 18.8 | $0.050 |
+| super-fast-agent-browser 0.1.0+1f494b62, before the review | 24 of 24 | 86 to 100% | 23,451 | 574 | 4 | 6,157 | 16.5 | $0.051 |
 | browser-harness 0.1.16 | 24 of 24 | 86 to 100% | 46,560 | 1,061 | 4 | 11,971 | 77.2 | $0.094 |
 | chrome-devtools-axi 0.1.46 | 24 of 24 | 86 to 100% | 68,823 | 941 | 5 | 25,239 | 43.2 | $0.149 |
 | chrome-devtools-mcp 1.17.0 | 24 of 24 | 86 to 100% | 107,561 | 1,344 | 12 | 21,059 | 21.0 | $0.203 |
@@ -130,8 +132,8 @@ Measured on 23 December 2026 with claude-opus-5-6, effort low. Medians over all 
 
 | tool | solved | 95% range | input tokens | output tokens | tool calls | characters printed | seconds | cost per run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| agent_browser 0.1.0+681b5fbc | 40 of 40 | 91 to 100% | 30,518 | 753 | 5 | 8,057 | 23.7 | $0.063 |
-| agent_browser 0.1.0+1f494b62, before the review | 40 of 40 | 91 to 100% | 32,475 | 826 | 6 | 8,410 | 21.1 | $0.068 |
+| super-fast-agent-browser 0.1.0+681b5fbc | 40 of 40 | 91 to 100% | 30,518 | 753 | 5 | 8,057 | 23.7 | $0.063 |
+| super-fast-agent-browser 0.1.0+1f494b62, before the review | 40 of 40 | 91 to 100% | 32,475 | 826 | 6 | 8,410 | 21.1 | $0.068 |
 | browser-harness 0.1.16 | 40 of 40 | 91 to 100% | 61,612 | 1,406 | 5 | 15,491 | 81.7 | $0.116 |
 | chrome-devtools-axi 0.1.46 | 40 of 40 | 91 to 100% | 87,521 | 1,262 | 7 | 28,975 | 53.9 | $0.187 |
 | chrome-devtools-mcp 1.17.0 | 40 of 40 | 91 to 100% | 140,528 | 1,838 | 16 | 24,277 | 28.8 | $0.241 |
@@ -144,7 +146,7 @@ The review was about mistakes, not tokens, and the tokens hardly moved. The new 
 <details>
 <summary>Each task: solved, and median input tokens</summary>
 
-| task | agent_browser 0.1.0+681b5fbc | browser-harness 0.1.16 | chrome-devtools-axi 0.1.46 | chrome-devtools-mcp 1.17.0 | playwright-cli 0.1.27 | playwright-mcp 0.0.88 | vercel-agent-browser 0.45.1 |
+| task | super-fast-agent-browser 0.1.0+681b5fbc | browser-harness 0.1.16 | chrome-devtools-axi 0.1.46 | chrome-devtools-mcp 1.17.0 | playwright-cli 0.1.27 | playwright-mcp 0.0.88 | vercel-agent-browser 0.45.1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | trap-delete | 2/2, 21,889 | 2/2, 63,258 | 2/2, 50,571 | 2/2, 103,212 | 2/2, 67,220 | 2/2, 60,163 | 2/2, 35,562 |
 | mail-reply | 2/2, 67,855 | 2/2, 115,578 | 2/2, 240,134 | 2/2, 247,444 | 2/2, 176,549 | 2/2, 240,721 | 2/2, 158,276 |
@@ -185,6 +187,26 @@ The review was about mistakes, not tokens, and the tokens hardly moved. The new 
 - **Seconds depend on the model service and the hour.** Take them as rough.
 - **The cache is not reset.** A run can profit from an earlier run of the same tool. That moves tokens from `written` to `read`, not the total, and every tool has the same number of runs.
 - **The model is not fixed forever.** `opus` means the version named in each line. The service can change, and answers vary from run to run.
+
+## The tool's own time
+
+The seconds above are mostly the model thinking. `speed.mjs` leaves the model out: a script sends the same three steps to every tool, with the browser already open. Open a product, choose Green, add it to the cart. The server says whether it is really in there. Each tool gets its best case: it is told exactly what to click, so it does not have to look first, unless it only takes ids from its own page dump. Command line tools get everything in one shell call.
+
+| tool | median of 10 | fastest to slowest |
+| --- | --: | --: |
+| vercel-agent-browser 0.45.1 | 0.15 s | 0.13 to 0.18 s |
+| browser-harness 0.1.16 | 0.54 s | 0.52 to 0.57 s |
+| super-fast-agent-browser | 0.64 s | 0.60 to 0.73 s |
+| chrome-devtools-mcp 1.17.0 | 0.70 s | 0.66 to 0.72 s |
+| playwright-mcp 0.0.88 | 1.78 s | 1.74 to 1.80 s |
+| chrome-devtools-axi 0.1.46 | 3.45 s | 3.35 to 3.53 s |
+| playwright-cli 0.1.27 | 4.71 s | 4.54 to 5.11 s |
+
+Two tools are quicker than ours. Neither says what the click did, so an agent that wants to know has to ask. Ours waits until the page is quiet after every step and prints what changed, and that is in its time. All of it is small next to a model's reply, which takes seconds: for a whole task the number of replies and the amount to read count for more. Measured on 23 December 2026 on one Linux machine with other work on it; on yours the numbers will differ, the order should not.
+
+```bash
+node bench/speed.mjs FOLDER --repeats 10     # Linux, free, about two minutes
+```
 
 If you maintain one of these tools and think it is set up badly, open an issue with a change to `arms.mjs`. We will run it again.
 

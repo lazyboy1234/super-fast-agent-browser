@@ -9,7 +9,7 @@ const one = text => { const [step, ...more] = parse(text); assert.equal(more.len
 const wrong = (text, pattern) => assert.throws(() => Array.isArray(text) ? parseArgs(text) : parse(text), e => e.code === 2 && pattern.test(e.message), String(text))
 
 test('one step per line, comments and a pasted command name are left out', () => {
-  const steps = parse('# log in\nopen shop.example/login\n\n  agent_browser fill Email a@b.c   # the first field\n$ agent_browser click "Log in"\r\n')
+  const steps = parse('# log in\nopen shop.example/login\n\n  superfast fill Email a@b.c   # the first field\n$ superfast click "Log in"\r\n')
   assert.deepEqual(steps.map(s => [s.verb, ...words(s)]), [['open', 'shop.example/login'], ['fill', 'Email', 'a@b.c'], ['click', 'Log in']])
 })
 
@@ -89,9 +89,9 @@ test('keys', () => {
 
 test('what is wrong is said before anything runs', () => {
   wrong('clik Save', /there is no "clik"\. Did you mean: click X/)
-  wrong('frobnicate', /agent_browser help/)
+  wrong('frobnicate', /superfast help/)
   wrong('cilck Save', /Did you mean: click X/)
-  for (const said of ['list', 'status', 'new https://a.example']) wrong(said, /agent_browser help lists what there is/)
+  for (const said of ['list', 'status', 'new https://a.example']) wrong(said, /superfast help lists what there is/)
   wrong('cookies', /Use: js document\.cookie/)
   wrong('pdf a.pdf', /Use: shot page\.png --full/)
   wrong('click -x', /there is no -x\. Flags: --near/)
