@@ -41,6 +41,20 @@ Your agent sends a few plain steps in one call. It gets back a few plain lines: 
 
 <p align="center"><i>20 tasks, 40 runs per tool, Claude Opus 5.6 at low effort, 23 December 2026. <a href="#benchmark">Table</a> and <a href="bench/METHOD.md">method</a>.</i></p>
 
+<details>
+<summary>Environment Variables</summary>
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SUPERFAST_ALLOW` | unset (no restriction) | Comma-separated allowlist of sites and subdomains the browser may visit. |
+| `SUPERFAST_HOME` | `~/.superfast` | Data directory for profiles, state, and downloads. |
+| `SUPERFAST_CHROME` | auto-detected | Explicit Chrome or Chromium executable path. `CHROME_PATH` is used as a fallback. |
+| `SUPERFAST_FLAGS` | unset | Extra Chrome launch flags, for example `--no-sandbox` in containers. |
+| `SUPERFAST_SESSION` | derived from the calling agent | Explicit session name for tab isolation between agents. |
+| `SUPERFAST_IDLE` | `30` | Idle timeout in minutes before the background server exits. |
+
+</details>
+
 ## Install
 
 You need [Node.js](https://nodejs.org) 22.4 or newer, and Chrome (Edge, Brave or Chromium also work).
