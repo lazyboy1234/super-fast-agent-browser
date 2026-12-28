@@ -20,8 +20,10 @@ export async function main(args) {
       session = args[at + 1]
       args = args.toSpliced(at, 2)
     }
-    if (/^(-v|--version)$/.test(args[0])) return out(VERSION), 0
-    if (/^(-h|--help)$/.test(args.at(-1))) args = ['help', ...args.slice(0, -1).slice(0, 1)]
+    if (/^(-[vV]|--version)$/.test(args[0])) return out(VERSION), 0
+    const helpFlag = /^(-h|--help)$/
+    if (helpFlag.test(args[0])) args = ['help', ...args.slice(1, 2)]
+    else if (helpFlag.test(args.at(-1))) args = ['help', args[0]]
     if (args[0] === 'mcp') return (await import('./mcp.js')).serve(session)
     const typed = !args.length || args[0] === '-' ? await input() : null
     const steps = await expand(typed === null ? parseArgs(args) : parse(typed))

@@ -603,6 +603,16 @@ test('steps gives a script that does the same again', async () => {
   has(await works('run again.txt', { cwd: it.home, ...as('replay') }), 'Please agree to the terms')
 })
 
+test('version aliases and help on either side of a command agree', async () => {
+  const version = await works(['--version'])
+  for (const flag of ['-v', '-V']) assert.equal(await works([flag]), version)
+  const click = await works(['help', 'click'])
+  for (const flag of ['-h', '--help']) {
+    assert.equal(await works([flag, 'click']), click)
+    assert.equal(await works(['click', flag]), click)
+  }
+})
+
 test('mistakes are told apart from failures', async () => {
   for (const [steps, code, words] of [
     [['clikc', 'x'], 2, /Did you mean: click X/], [['open'], 2, /open needs more. Use: open URL/], [['-s'], 2, /-s needs a name/],
