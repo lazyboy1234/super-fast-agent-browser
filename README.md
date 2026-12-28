@@ -14,6 +14,7 @@
   <a href="https://github.com/lazyboy1234/super-fast-agent-browser/releases/latest"><img src="https://img.shields.io/github/release-date/lazyboy1234/super-fast-agent-browser?label=released" alt="Date of the latest release"></a>
   <a href="https://github.com/lazyboy1234/super-fast-agent-browser/commits/main"><img src="https://img.shields.io/github/last-commit/lazyboy1234/super-fast-agent-browser" alt="Last commit"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lazyboy1234/super-fast-agent-browser" alt="MIT licence"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-lazyboy1234-super-fast-agent-browser-7fde9701"><img src="https://mcp-index.tensorblock.co/v1/servers/github-lazyboy1234-super-fast-agent-browser-7fde9701/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <h3 align="center">A real Chrome for Claude Code, Codex, Cursor and any other coding agent.<br>Half the tokens of the next best browser tool.</h3>
