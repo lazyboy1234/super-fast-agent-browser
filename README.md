@@ -8,7 +8,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lazyboy1234/super-fast-agent-browser/stargazers"><img src="https://img.shields.io/github/stars/lazyboy1234/super-fast-agent-browser?style=flat&color=ffd60a" alt="GitHub stars"></a>
   <a href="https://github.com/lazyboy1234/super-fast-agent-browser/actions/workflows/ci.yml"><img src="https://github.com/lazyboy1234/super-fast-agent-browser/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/lazyboy1234/super-fast-agent-browser/releases/latest"><img src="https://img.shields.io/github/v/release/lazyboy1234/super-fast-agent-browser?label=release" alt="Latest release"></a>
   <a href="https://github.com/lazyboy1234/super-fast-agent-browser/releases/latest"><img src="https://img.shields.io/github/release-date/lazyboy1234/super-fast-agent-browser?label=released" alt="Date of the latest release"></a>
@@ -257,15 +256,6 @@ It needed the fewest tokens on each of the 20 tasks, about half of the next tool
 **And how fast is super fast?** For a whole task it shares the front with two others: Playwright MCP took about a second less, Vercel's agent-browser about a second more, and the slowest tool more than three times as long. On the 8 unseen tasks three tools were two to four seconds quicker. Without the model, [the same three steps](bench/METHOD.md#the-tools-own-time) take it 0.64 seconds, with the check after each step. That is third of seven: Vercel's needs 0.15, Playwright MCP 1.78, Playwright's command line 4.71.
 
 How it was done, what it does not show, and how to run it yourself: [bench/METHOD.md](bench/METHOD.md).
-
-## Star history
-
-<a href="https://www.star-history.com/?repos=lazyboy1234%2Fsuper-fast-agent-browser&type=date&legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lazyboy1234%2Fsuper-fast-agent-browser&type=date&theme=dark&legend=top-left">
-    <img src="https://api.star-history.com/chart?repos=lazyboy1234%2Fsuper-fast-agent-browser&type=date&legend=top-left" width="720" alt="Line chart of GitHub stars by date">
-  </picture>
-</a>
 
 ## Contributing
 
